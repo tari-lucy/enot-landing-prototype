@@ -912,10 +912,89 @@ img {
 }
 
 .price-card--max {
-  background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 45%, var(--accent-soft) 100%);
   color: var(--ink);
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--accent);
+  border: 3px solid var(--accent);
+  box-shadow: 0 20px 42px color-mix(in srgb, var(--accent) 22%, transparent), 8px 8px 0 var(--accent);
+  transform: translateY(-6px);
+}
+
+.price-card--max .price-card__banner {
+  padding: 24px 24px 20px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 255, 255, 0.28), transparent 45%),
+    linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: var(--accent-ink);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.price-card__vip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.price-card--max .price-card__banner h3 {
+  margin: 0 0 8px;
+  font-size: 1.52rem;
+  font-weight: 900;
+  color: var(--accent-ink);
+}
+
+.price-card--max .price-card__banner .price-card__fit {
+  margin: 0;
+  padding: 9px 11px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  border: 1.5px solid rgba(16, 16, 20, 0.14);
+}
+
+.price-card--max .price-card__content {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.price-card__included-pill {
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.check-list--vip li::before {
+  content: "★";
+  color: var(--accent);
+}
+
+.price-card__spots {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 .price-badge {
@@ -931,11 +1010,6 @@ img {
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
-}
-
-.price-card--max .price-badge {
-  background: var(--ink);
-  color: #ffffff;
 }
 
 .price-card__head h3 {
@@ -954,8 +1028,7 @@ img {
   color: var(--muted-dark);
 }
 
-.price-card--hit .price-card__fit,
-.price-card--max .price-card__fit {
+.price-card--hit .price-card__fit {
   background: rgba(255, 255, 255, 0.88);
   border: 1.5px solid rgba(16, 16, 20, 0.1);
 }
@@ -965,6 +1038,11 @@ img {
   padding: 16px 0;
   border-top: 1.5px dashed rgba(16, 16, 20, 0.2);
   border-bottom: 1.5px dashed rgba(16, 16, 20, 0.2);
+}
+
+.price-card--max .price-card__body {
+  padding-top: 0;
+  border-top: none;
 }
 
 .price-card__foot {
