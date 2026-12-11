@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ru" data-theme="coral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЕНОТ — Система выхода на офферы за 4 дня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Onest:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- STICKY HEADER WITH INSTANT BUY CTA -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark">ЕНОТ</span>
+        <span>Система офферов</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="#for-whom">Кому подойдёт</a>
+        <a href="#inside">Что внутри</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#faq">Частые вопросы</a>
+      </nav>
+
+      <button type="button" class="btn btn--primary-on-dark btn--sm" data-open-checkout="ai">
+        Купить · от 2 990 ₽
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section id="top" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-tag">
+            <span class="hero-tag__dot" aria-hidden="true"></span>
+            <span>4-дневный практикум · Доступ сразу после оплаты</span>
+          </div>
+
+          <h1>
+            За 4 дня собери <span class="accent-word">ИИ-систему</span> поиска работы и&nbsp;забирай офферы, а&nbsp;не&nbsp;игнор
+          </h1>
+
+          <p class="hero-sub">
+            Рабочая тетрадь от&nbsp;практикующего HR + набор готовых ИИ-скиллов, которые ты подключаешь к&nbsp;своему агенту — и&nbsp;он забирает 80% бесячей рутины с&nbsp;резюме, откликами и&nbsp;собеседованиями.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary-on-dark btn--lg" data-open-checkout="ai">
+              Купить сразу · от 2 990 ₽
+            </button>
+            <a href="#inside" class="btn btn--ghost-dark btn--lg">
+              Что внутри ↓
+            </a>
+          </div>
+
+          <!-- Instant checkout bar for warmed-up visitors -->
+          <div class="quick-buy">
+            <span class="quick-buy__label">⚡ Уже в теме? Выбирай тариф в 1 клик, не листая сайт:</span>
+            <div class="quick-buy__pills">
+              <button type="button" class="quick-pill" data-open-checkout="solo">
+                Самостоятельный <span>2 990 ₽</span>
+              </button>
+              <button type="button" class="quick-pill quick-pill--hit" data-open-checkout="ai">
+                🔥 С ИИ-скиллами <span>5 990 ₽</span>
+              </button>
+              <button type="button" class="quick-pill" data-open-checkout="max">
+                Полный фарш <span>14 990 ₽</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="hero-sticker hero-sticker--top">🔥 Без 100 откликов в пустоту</span>
+          <div class="hero-card">
+            <img src="assets/hero-enot.jpg" alt="Енот держит работодателей с офферами">
+          </div>
+          <span class="hero-sticker hero-sticker--bottom">⚡ Тетрадь HR + ИИ-скиллы · от 2 990 ₽</span>
+        </div>
+      </div>
+
+      <div class="benefits-strip" aria-label="Ключевые преимущества">
+        <article class="benefit-card">
+          <img class="benefit-card__icon" src="assets/sticker-1-spheres.jpg" alt="Для большинства сфер">
+          <div>
+            <h3>Работает почти в любой сфере</h3>
+            <p>IT, маркетинг, дизайн, продажи, менеджмент, офис — подстраивается под твой опыт.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <img class="benefit-card__icon" src="assets/sticker-2-ai.jpg" alt="80% рутины делают ИИ-скиллы">
+          <div>
+            <h3>80% рутины забирают ИИ-скиллы</h3>
+            <p>Подключаешь наши скиллы к&nbsp;своему ИИ-агенту — и&nbsp;он собирает сильное резюме и&nbsp;письма за минуты.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <img class="benefit-card__icon" src="assets/sticker-3-hr.jpg" alt="Практика от HR">
+          <div>
+            <h3>От практикующего HR</h3>
+            <p>Знаем, как резюме режут ATS-фильтры — и показываем, как проходить их с первого раза.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUNNING TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>⚡ БЕЗ ИГНОРА НА HH.RU</span>
+      <span>•</span>
+      <span>🦝 СИСТЕМА ОФФЕРОВ ЗА 4 ДНЯ</span>
+      <span>•</span>
+      <span>🤖 80% РУТИНЫ ЗАБИРАЕТ ИИ</span>
+      <span>•</span>
+      <span>🔥 РАБОЧАЯ ТЕТРАДЬ ОТ HR</span>
+      <span>•</span>
+      <span>💎 СТАРТ ОТ 2 990 ₽</span>
+      <span>•</span>
+      <span>⚡ БЕЗ ИГНОРА НА HH.RU</span>
+      <span>•</span>
+      <span>🦝 СИСТЕМА ОФФЕРОВ ЗА 4 ДНЯ</span>
+      <span>•</span>
+      <span>🤖 80% РУТИНЫ ЗАБИРАЕТ ИИ</span>
+      <span>•</span>
+      <span>🔥 РАБОЧАЯ ТЕТРАДЬ ОТ HR</span>
+      <span>•</span>
+      <span>💎 СТАРТ ОТ 2 990 ₽</span>
+    </div>
+  </div>
+
+  <!-- 2. FOR WHOM + LOW EXPERIENCE + DIFFERENCE -->
+  <section id="for-whom" class="section section--light">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 / Для кого это</p>
+          <h2 class="section-title">Кому зайдёт и чем это лучше обычных курсов</h2>
+        </div>
+        <p class="section-lead">Никаких 40 часов унылых лекций — только прикладная система выхода на собесы.</p>
+      </div>
+
+      <div class="bento-fit">
+        <article class="card">
+          <span class="card__tag">Твой вариант, если</span>
+          <h3>Надоело слать отклики в пустоту</h3>
+          <ul class="check-list">
+            <li>Отправляешь десятки откликов на hh.ru, а в ответ тишина или автоотказы;</li>
+            <li>Хочешь вырасти в ЗП и уйти в сильную компанию, а не куда возьмут;</li>
+            <li>Готов выделить 4 вечера на конкретные шаги по рабочей тетради.</li>
+          </ul>
+        </article>
+
+        <article class="card card--dark">
+          <span class="card__tag">Мало опыта? Тоже зайдёт!</span>
+          <h3>Джунам и свитчерам система нужна вдвойне</h3>
+          <p>Сеньору с громкими брендами прощают кривое резюме. А новичка при тех же ошибках рекрутер закрывает на 5-й секунде.</p>
+          <p>Мы показываем, как упаковать реальные навыки и пет-проекты и выйти на ЛПР в обход толпы из 500 откликов.</p>
+        </article>
+
+        <article class="card card--tint">
+          <span class="card__tag">Отличие от курсов</span>
+          <h3>Не теория, а готовый инструмент</h3>
+          <ul class="check-list">
+            <li>Вместо 20 часов видео — чёткая тетрадь: открыл, заполнил, получил результат;</li>
+            <li>ИИ сам вытаскивает сильные формулировки из твоего опыта;</li>
+            <li>Альтернативные каналы поиска, где конкуренция в разы ниже hh.ru.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="honest-note">
+        <strong>Кому НЕ подойдёт:</strong> тем, кто ждёт волшебную кнопку «оплатил — и завтра оффер на 300к без твоего участия». Здесь нужно реально пройти 3 шага.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHAT'S INSIDE -->
+  <section id="inside" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 / Что внутри</p>
+          <h2 class="section-title">3 шага к офферу + ИИ-усилитель и бонусы</h2>
+        </div>
+        <p class="section-lead">На каждый шаг уходит 60–90 минут. Проходишь в своём темпе и сразу получаешь готовые артефакты.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-card__meta">
+            <span class="step-card__day">Шаг 1 · День 1</span>
+            <span class="step-card__time">~ 60 мин</span>
+          </div>
+          <h3>Резюме, которое проходит ИИ и цепляет HR</h3>
+          <p>Распаковываем твой опыт в конкретные достижения, убираем «воду» и настраиваем структуру под ATS-фильтры.</p>
+          <div class="step-card__out">
+            <strong>На руках</strong>
+            Мастер-резюме + схема быстрой адаптации под любую вакансию за 5 минут.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__meta">
+            <span class="step-card__day">Шаг 2 · День 2</span>
+            <span class="step-card__time">~ 60 мин</span>
+          </div>
+          <h3>Стратегия вакансий без «чёрной дыры» hh.ru</h3>
+          <p>Собираем карту площадок, настраиваем воронку откликов и подключаем живые сопроводительные письма.</p>
+          <div class="step-card__out">
+            <strong>На руках</strong>
+            План откликов на неделю, трекер и 4 конверсионных шаблона писем.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-card__meta">
+            <span class="step-card__day">Шаг 3 · День 3–4</span>
+            <span class="step-card__time">~ 90 мин</span>
+          </div>
+          <h3>Самопрезентация, нетворкинг и торг по ЗП</h3>
+          <p>Готовим 2-минутный спич для интервью и офлайн-мероприятий, разбираем каверзные вопросы и выход на оффер.</p>
+          <div class="step-card__out">
+            <strong>На руках</strong>
+            Отрепетированный питч, шпаргалка по сложным вопросам и стратегия переговоров.
+          </div>
+        </article>
+      </div>
+
+      <div class="bonuses-row">
+        <article class="bonus-dark-card">
+          <span class="card__tag">Ништяк #1 · Пак ИИ-скиллов</span>
+          <h3>Готовые ИИ-скиллы для твоего агента</h3>
+          <p>Не разрозненные промпты из сети, а структурированный пакет скиллов: подсоединяешь к своему ИИ-агенту — и он работает по HR-методологии 24/7.</p>
+          <div class="bonus-chips">
+            <span class="bonus-chip">Скилл адаптации резюме</span>
+            <span class="bonus-chip">Скилл писем без клише</span>
+            <span class="bonus-chip">Скилл-тренажёр собесов</span>
+          </div>
+        </article>
+
+        <article class="bonus-dark-card bonus-dark-card--soft">
+          <span class="card__tag">Ништяк #2 · Ускорители отклика</span>
+          <h3>Арсенал для пробития игнора</h3>
+          <p>Всё, что помогает сразу поднять конверсию из отклика в живое приглашение на интервью:</p>
+          <div class="bonus-chips">
+            <span class="bonus-chip">4 сопроводительных письма</span>
+            <span class="bonus-chip">Гайд по ИИ-скринингу</span>
+            <span class="bonus-chip">«Енот Pro» (40 вакансий/день)</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VIDEO STRIP -->
+  <section class="video-band">
+    <div class="container">
+      <div class="video-strip">
+        <div>
+          <p class="section-kicker">03 / Без кота в мешке</p>
+          <h2 class="section-title">Покажем всю внутрянку до оплаты</h2>
+          <p class="section-lead" style="margin-top: 12px;">
+            В коротком 3-минутном видео открываем рабочую тетрадь и показываем, как подключаются наши ИИ-скиллы к твоему агенту и пересобирают резюме под реальную вакансию.
+          </p>
+        </div>
+
+        <button type="button" class="video-thumb" id="openVideoBtn" aria-label="Смотреть 3-минутный обзор">
+          <span class="video-thumb__btn">▶ Смотреть обзор · 3 мин</span>
+          <span class="video-thumb__hint">[ Место под видео-экскурсию по тетради и ИИ ]</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRICING -->
+  <section id="tariffs" class="section section--light">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 / Тарифы</p>
+          <h2 class="section-title">Выбирай свой формат</h2>
+        </div>
+        <p class="section-lead">
+          Личное сопровождение HR стоит <strong>25–50 тыс. ₽</strong>. Мы упаковали систему в тетрадь и ИИ — поэтому вход <strong>от 2 990 ₽</strong>.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-card__head">
+            <h3>Самостоятельный</h3>
+            <p class="price-card__fit"><strong>Подойдёт, если:</strong> хочешь сам пройти по чёткой HR-структуре за минимальный чек.</p>
+          </div>
+
+          <div class="price-card__body">
+            <ul class="check-list">
+              <li>Рабочая тетрадь от HR (все 3 шага)</li>
+              <li>Чек-лист идеального резюме</li>
+              <li>4 шаблона сопроводительных писем</li>
+              <li>Гайд по ИИ-скринингу</li>
+            </ul>
+            <ul class="check-list check-list--muted" style="margin-top: 10px;">
+              <li>Пакет ИИ-скиллов для твоего агента</li>
+              <li>Подписка на «Енот Pro»</li>
+              <li>Разбор резюме от HR</li>
+            </ul>
+          </div>
+
+          <div class="price-card__foot">
+            <div class="price-amount">2 990 ₽</div>
+            <button type="button" class="btn btn--ghost-light btn--full" data-open-checkout="solo">Выбрать тариф</button>
+            <p class="price-note">Разовая оплата · доступ навсегда</p>
+          </div>
+        </article>
+
+        <article class="price-card price-card--hit">
+          <span class="price-badge">🔥 Хит выбора</span>
+          <div class="price-card__head">
+            <h3>С ИИ-скиллами</h3>
+            <p class="price-card__fit"><strong>Подойдёт, если:</strong> хочешь подключить готовые HR-скиллы к своему агенту + получить поток свежих вакансий.</p>
+          </div>
+
+          <div class="price-card__body">
+            <ul class="check-list">
+              <li>Всё из тарифа «Самостоятельный»</li>
+              <li><strong>Пакет ИИ-скиллов для твоего агента (резюме, письма, собесы)</strong></li>
+              <li><strong>1 месяц доступа в «Енот Pro» (40 вакансий/день)</strong></li>
+            </ul>
+            <ul class="check-list check-list--muted" style="margin-top: 10px;">
+              <li>Личный разбор резюме от HR</li>
+            </ul>
+          </div>
+
+          <div class="price-card__foot">
+            <div class="price-amount">5 990 ₽</div>
+            <button type="button" class="btn btn--primary btn--full" data-open-checkout="ai">Выбрать тариф</button>
+            <p class="price-note">Оптимальный пакет для быстрого результата</p>
+          </div>
+        </article>
+
+        <article class="price-card price-card--max">
+          <span class="price-badge">Максимум</span>
+          <div class="price-card__head">
+            <h3>Полный фарш</h3>
+            <p class="price-card__fit"><strong>Подойдёт, если:</strong> нужен взгляд живого HR на твоё резюме и максимум поддержки.</p>
+          </div>
+
+          <div class="price-card__body">
+            <ul class="check-list check-list--dark">
+              <li>Всё из тарифа «С ИИ-скиллами»</li>
+              <li><strong>Персональный разбор резюме и стратегии от HR</strong></li>
+              <li><strong>3 месяца доступа в «Енот Pro»</strong></li>
+              <li>Закрытый чат соискателей и разборы</li>
+            </ul>
+          </div>
+
+          <div class="price-card__foot">
+            <div class="price-amount">14 990 ₽</div>
+            <button type="button" class="btn btn--primary-on-dark btn--full" data-open-checkout="max">Выбрать тариф</button>
+            <p class="price-note">Количество мест на разборы ограничено</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REVIEWS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 / Отзывы</p>
+          <h2 class="section-title">Малая часть тех, кто уже внедрил систему</h2>
+        </div>
+      </div>
+
+      <div class="reviews-placeholder">
+        [ Макет для прототипа — сюда подставим реальные кейсы клиентов Кати с их ФИ, цифрами и никами в Telegram ]
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-card__top">
+            <div class="review-card__who">
+              <div class="review-avatar">АК</div>
+              <div>
+                <div class="review-name">Алексей К., Product Manager</div>
+                <div class="review-tg">@alex_pm_example</div>
+              </div>
+            </div>
+            <span class="review-metric">Оффер +45% за 19 дней</span>
+          </div>
+          <p>«Два месяца слал отклики на hh — почти ноль ответов. Пересобрал резюме по тетради и прогнал через ИИ: за первую неделю 6 приглашений, вышел на оффер почти в полтора раза выше прошлой ЗП».</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__top">
+            <div class="review-card__who">
+              <div class="review-avatar review-avatar--alt">МС</div>
+              <div>
+                <div class="review-name">Мария С., Маркетолог</div>
+                <div class="review-tg">@masha_mkt_example</div>
+              </div>
+            </div>
+            <span class="review-metric">7 собесов за 10 дней</span>
+          </div>
+          <p>«Сопроводительные письма и разбор самопрезентации просто спасли. Зашла на интервью по шпаргалке — впервые выбирала из двух офферов».</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__top">
+            <div class="review-card__who">
+              <div class="review-avatar review-avatar--alt">ДВ</div>
+              <div>
+                <div class="review-name">Дмитрий В., Junior Frontend</div>
+                <div class="review-tg">@dima_dev_example</div>
+              </div>
+            </div>
+            <span class="review-metric">Первый оффер без опыта</span>
+          </div>
+          <p>«Упаковали пет-проекты как коммерческие задачи и начали писать напрямую нанимающим — получил первый оффер на удалёнку через 3 недели».</p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__top">
+            <div class="review-card__who">
+              <div class="review-avatar">ЕН</div>
+              <div>
+                <div class="review-name">Елена Н., Руководитель отдела</div>
+                <div class="review-tg">@elena_n_example</div>
+              </div>
+            </div>
+            <span class="review-metric">Оффер 220 000 ₽</span>
+          </div>
+          <p>«Чёткая система без воды. Самое ценное — ИИ-скиллы в моём агенте реально экономят часы при подготовке к каждому конкретному работодателю».</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL CHOICE + FAQ + CLOSURE -->
+  <section id="free-lesson" class="section section--light">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06 / Выбор за тобой</p>
+          <h2 class="section-title">С чего начнёшь сегодня?</h2>
+        </div>
+      </div>
+
+      <div class="final-grid">
+        <article class="card card--dark">
+          <span class="card__tag">Вариант 01 · Быстрый результат</span>
+          <h3>Забирай систему сейчас и выходи на офферы</h3>
+          <p>Можно ещё полгода отправлять отклики в пустоту на hh.ru — а можно за 4 дня собрать рабочую систему с ИИ за цену одного ужина.</p>
+          <div style="margin-top: auto; padding-top: 18px;">
+            <button type="button" class="btn btn--primary-on-dark btn--lg btn--full" data-open-checkout="ai">
+              Купить доступ · от 2 990 ₽
+            </button>
+          </div>
+        </article>
+
+        <article class="card card--tint">
+          <span class="card__tag">Вариант 02 · Бесплатный старт</span>
+          <h3>Пока сомневаешься? Забери бесплатный урок</h3>
+          <p>Получи бесплатный мини-урок + гайд «Как пройти ИИ-скрининг» в боте и доступ к бесплатному ТГ-каналу «Енот» (5 свежих вакансий каждый день).</p>
+          <div style="margin-top: auto; padding-top: 18px;">
+            <button type="button" class="btn btn--dark btn--lg btn--full" id="openFreeLessonBtn">
+              Забрать бесплатный урок →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- FAQ -->
+      <div id="faq" class="faq-wrap">
+        <h3 class="faq-wrap__title">Частые вопросы перед стартом</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>А если я раньше не подключал скиллы к ИИ-агенту?</summary>
+            <div class="faq-item__body">
+              Никакого кода и сложных настроек. Внутри есть пошаговая 3-минутная инструкция со скриншотами — ты просто подсоединяешь готовые скиллы к своему агенту (ChatGPT, Claude и др.) и работаешь на обычном русском языке.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Как и когда я получу доступ после оплаты?</summary>
+            <div class="faq-item__body">
+              Сразу после оплаты — автоматически на почту и в Telegram придёт ссылка на рабочую тетрадь, бонусы и инструкции. Можно начинать в ту же минуту.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Сколько времени нужно уделять?</summary>
+            <div class="faq-item__body">
+              Вся система рассчитана на 4 спокойных вечера по 60–90 минут. Но доступ остаётся у тебя навсегда — можно пройти за одни выходные или в своём ритме.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Подойдёт для удалёнки или смены сферы?</summary>
+            <div class="faq-item__body">
+              Да. В тетради и ИИ-скиллах есть отдельный блок, как переупаковать прошлый опыт под новую роль и где искать удалённые вакансии помимо перегретого hh.ru.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- FINAL CLOSURE BANNER -->
+      <div class="closure-banner">
+        <div>
+          <h3>Остались вопросы по тарифам или твоей ситуации?</h3>
+          <p>Напиши нам напрямую в Telegram — честно подскажем, подойдёт ли тебе система.</p>
+        </div>
+        <div class="closure-banner__actions">
+          <button type="button" class="btn btn--primary" data-open-checkout="ai">Забрать доступ</button>
+          <button type="button" class="btn btn--ghost-light" id="askSupportBtn">Написать в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="brand">
+        <span class="brand__mark">ЕНОТ</span>
+        <span style="color: #ffffff;">Система офферов</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="#top">Наверх</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#" id="footerTgLink">Канал «Енот» в Telegram</a>
+        <a href="#" onclick="return false;">Оферта</a>
+        <a href="#" onclick="return false;">Политика ПДн</a>
+      </div>
+      <div class="site-footer__meta">© 2026 Проект «Енот»</div>
+    </div>
+  </footer>
+
+  <!-- MODAL: INSTANT CHECKOUT WITH TARIFF SWITCHER -->
+  <div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+      <p class="modal__kicker">Быстрое оформление доступа</p>
+      <h3 class="modal__title" id="modalTitle">Выбери тариф и забери доступ</h3>
+
+      <div class="modal-tabs" id="modalTabs" role="tablist">
+        <button type="button" class="modal-tab" data-select-tariff="solo">
+          <strong>Самостоятельный</strong>
+          <span>2 990 ₽</span>
+        </button>
+        <button type="button" class="modal-tab" data-select-tariff="ai">
+          <strong>С ИИ-скиллами</strong>
+          <span>5 990 ₽</span>
+        </button>
+        <button type="button" class="modal-tab" data-select-tariff="max">
+          <strong>Полный фарш</strong>
+          <span>14 990 ₽</span>
+        </button>
+      </div>
+
+      <p class="modal__summary" id="modalSummary"></p>
+
+      <form class="modal__form" id="orderForm">
+        <input class="modal__input" type="text" name="name" placeholder="Твоё имя" required>
+        <input class="modal__input" type="text" name="telegram" placeholder="Ник в Telegram (@username)" required>
+        <input class="modal__input" type="email" name="email" placeholder="Email для чека и доступа" required>
+        <button type="submit" class="btn btn--primary btn--lg btn--full" id="modalSubmitBtn">
+          Оплатить 5 990 ₽
+        </button>
+      </form>
+
+      <div class="modal__status" id="orderStatus" hidden></div>
+      <p class="modal__hint">
+        Прототип: сюда подключается платёжная форма (Т-Банк / Альфа-Банк / Продамус) и автовыдача материалов.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: VIDEO / FREE LESSON / SUPPORT -->
+  <div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
+      <p class="modal__kicker" id="infoModalEyebrow">Демо</p>
+      <h3 class="modal__title" id="infoModalTitle">Заголовок</h3>
+      <p id="infoModalText" style="line-height: 1.58; color: var(--muted-dark); margin: 0 0 18px;"></p>
+      <button type="button" class="btn btn--dark btn--full" data-close-modal>Понятно, закрыть</button>
+    </div>
+  </div>
+
+  <!-- TEMPORARY PALETTE PREVIEW SWITCHER -->
+  <div class="theme-switcher" role="group" aria-label="Выбор палитры">
+    <span class="theme-switcher__label">Палитра:</span>
+    <button type="button" class="theme-btn is-active" data-set-theme="coral">
+      <span class="theme-dot" style="background:#ff4b3e;"></span> Коралл
+    </button>
+    <button type="button" class="theme-btn" data-set-theme="mint">
+      <span class="theme-dot" style="background:#10b981;"></span> Изумруд
+    </button>
+    <button type="button" class="theme-btn" data-set-theme="terracotta">
+      <span class="theme-dot" style="background:#dc4c1e;"></span> Терракота
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
