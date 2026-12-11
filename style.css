@@ -380,20 +380,20 @@ img {
 
 .hero-copy h1 {
   margin: 16px 0 0;
-  font-size: clamp(2.3rem, 4.5vw, 3.7rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.45rem);
   font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
 }
 
 .accent-word {
-  display: inline-block;
-  padding: 0 12px 4px;
+  display: inline;
+  padding: 2px 12px 5px;
   background: var(--accent);
   color: var(--accent-ink);
-  border-radius: 12px;
-  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.22);
-  transform: rotate(-1deg);
+  border-radius: 10px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero-sub {
