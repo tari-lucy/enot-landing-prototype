@@ -912,10 +912,10 @@ img {
 }
 
 .price-card--max {
-  background: var(--bg);
-  color: #ffffff;
-  border: 2.5px solid var(--ink);
-  box-shadow: 7px 7px 0 rgba(16, 16, 20, 0.28);
+  background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--accent);
 }
 
 .price-badge {
@@ -934,8 +934,8 @@ img {
 }
 
 .price-card--max .price-badge {
-  background: #ffffff;
-  color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .price-card__head h3 {
@@ -954,13 +954,10 @@ img {
   color: var(--muted-dark);
 }
 
-.price-card--hit .price-card__fit {
-  background: rgba(255, 255, 255, 0.85);
-}
-
+.price-card--hit .price-card__fit,
 .price-card--max .price-card__fit {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(16, 16, 20, 0.1);
 }
 
 .price-card__body {
@@ -968,10 +965,6 @@ img {
   padding: 16px 0;
   border-top: 1.5px dashed rgba(16, 16, 20, 0.2);
   border-bottom: 1.5px dashed rgba(16, 16, 20, 0.2);
-}
-
-.price-card--max .price-card__body {
-  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .price-card__foot {
@@ -985,12 +978,9 @@ img {
   margin-bottom: 14px;
 }
 
-.price-card--hit .price-amount {
-  color: var(--accent);
-}
-
+.price-card--hit .price-amount,
 .price-card--max .price-amount {
-  color: var(--accent-on-dark);
+  color: var(--accent);
 }
 
 .price-note {
@@ -998,10 +988,6 @@ img {
   text-align: center;
   font-size: 0.8rem;
   color: var(--muted-dark);
-}
-
-.price-card--max .price-note {
-  color: var(--muted);
 }
 
 /* ===== 6. REVIEWS ===== */
