@@ -1,6 +1,6 @@
 // Конфиг воронки — легко менять дату старта, ссылки и цены
 const LANDING_CONFIG = {
-  launchDateLabel: "Старт потока 20 декабря",
+  launchDateLabel: "Старт курса 20 декабря",
   telegramChannelUrl: "https://t.me/enot_vacancies_placeholder",
   paymentProviderNote: "платёжный шлюз с рассрочкой",
   tariffs: {
