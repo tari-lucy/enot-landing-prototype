@@ -1,534 +1,753 @@
 <!doctype html>
-<html lang="ru" data-theme="coral">
+<html lang="ru" data-theme="ivan">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow">
   <meta name="yandex" content="noindex, nofollow">
-  <title>ЕНОТ — Система выхода на офферы за 4 дня</title>
+  <title>ЕНОТ × Код карьеры — Практикум по выходу на оффер</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Onest:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- STICKY HEADER WITH INSTANT BUY CTA -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="#top" class="brand">
-        <span class="brand__mark">ЕНОТ</span>
-        <span>Система офферов</span>
-      </a>
+  <!-- TOP THEME SWITCHER: IVAN (SAGE) vs KATYA (PLUM) -->
+  <div class="theme-switcher" role="group" aria-label="Выбор дизайна для Ивана и Кати">
+    <span class="theme-switcher__label">Дизайн:</span>
+    <button type="button" class="theme-btn is-active" data-set-theme="ivan">
+      <span class="theme-dot" style="background:#2d6a4f;"></span> Иван (Шалфей)
+    </button>
+    <button type="button" class="theme-btn" data-set-theme="katya">
+      <span class="theme-dot" style="background:#55357a;"></span> Катя (Слива)
+    </button>
+  </div>
 
-      <nav class="site-nav" aria-label="Навигация">
-        <a href="#for-whom">Кому подойдёт</a>
-        <a href="#inside">Что внутри</a>
-        <a href="#tariffs">Тарифы</a>
-        <a href="#faq">Частые вопросы</a>
-      </nav>
+  <!-- TOP BANNER (NO NAV LINKS SO USER FOLLOWS THE FUNNEL) -->
+  <div class="top-strip">
+    4-ДНЕВНЫЙ ПРАКТИКУМ «КОД КАРЬЕРЫ» · СИСТЕМА ВЫХОДА НА ОФФЕР
+  </div>
 
-      <button type="button" class="btn btn--primary-on-dark btn--sm" data-open-checkout="ai">
-        Купить · от 2 990 ₽
-      </button>
-    </div>
-  </header>
-
-  <!-- 1. HERO -->
+  <!-- 1. HERO (NO PRICES, URGENCY DATE, JOIN BUTTON UNDER ENOT, LARGE 3 POINTS) -->
   <section id="top" class="hero-section">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="hero-tag">
-            <span class="hero-tag__dot" aria-hidden="true"></span>
-            <span>4-дневный практикум · Доступ сразу после оплаты</span>
+          <p class="hero-eyebrow">НЕ КУРС РАДИ ТЕОРИИ. А СИСТЕМА РАДИ ОФФЕРА.</p>
+
+          <div class="launch-alert">
+            <span class="launch-alert__dot" aria-hidden="true"></span>
+            <span id="launchDateText">Старт потока 20 декабря</span>
           </div>
 
           <h1>
-            За 4 дня собери <span class="accent-word">систему выхода на&nbsp;оффер</span> и&nbsp;получай приглашения, а&nbsp;не&nbsp;отказы
+            За 4 дня собери <span class="mark mark--h1">систему выхода на&nbsp;оффер</span> и&nbsp;получай приглашения, а&nbsp;не&nbsp;отказы
           </h1>
 
           <p class="hero-sub">
-            Рабочая тетрадь от&nbsp;практикующего HR + набор готовых ИИ-скиллов, которые ты подключаешь к&nbsp;своему агенту — и&nbsp;он забирает 80% бесячей рутины с&nbsp;резюме, откликами и&nbsp;собеседованиями.
+            Авторская рабочая книга от&nbsp;практикующего HR + набор готовых ИИ-скиллов для твоего агента, которые забирают 80% рутины с&nbsp;резюме, откликами и&nbsp;подготовкой к&nbsp;собеседованиям.
           </p>
-
-          <div class="hero-actions">
-            <button type="button" class="btn btn--primary-on-dark btn--lg" data-open-checkout="ai">
-              Купить сразу · от 2 990 ₽
-            </button>
-            <a href="#inside" class="btn btn--ghost-dark btn--lg">
-              Что внутри ↓
-            </a>
-          </div>
-
-          <!-- Instant checkout bar for warmed-up visitors -->
-          <div class="quick-buy">
-            <span class="quick-buy__label">⚡ Уже в теме? Выбирай тариф в 1 клик, не листая сайт:</span>
-            <div class="quick-buy__pills">
-              <button type="button" class="quick-pill" data-open-checkout="solo">
-                Самостоятельный <span>2 990 ₽</span>
-              </button>
-              <button type="button" class="quick-pill quick-pill--hit" data-open-checkout="ai">
-                🔥 С ИИ-скиллами <span>5 990 ₽</span>
-              </button>
-              <button type="button" class="quick-pill" data-open-checkout="max">
-                Полный фарш <span>14 990 ₽</span>
-              </button>
-            </div>
-          </div>
         </div>
 
         <div class="hero-visual">
-          <span class="hero-sticker hero-sticker--top">🔥 Без 100 откликов в пустоту</span>
           <div class="hero-card">
             <img src="assets/hero-enot.jpg" alt="Енот держит работодателей с офферами">
           </div>
-          <span class="hero-sticker hero-sticker--bottom">⚡ Тетрадь HR + ИИ-скиллы · от 2 990 ₽</span>
+          <a href="#tariffs" class="btn btn--primary btn--full">Присоединиться</a>
         </div>
       </div>
 
-      <div class="benefits-strip" aria-label="Ключевые преимущества">
-        <article class="benefit-card">
-          <img class="benefit-card__icon" src="assets/sticker-1-spheres.jpg" alt="Для большинства сфер">
-          <div>
-            <h3>Работает почти в любой сфере</h3>
-            <p>IT, маркетинг, дизайн, продажи, менеджмент, офис — подстраивается под твой опыт.</p>
+      <!-- LARGE 3 ADVANTAGES -->
+      <div class="hero-points" aria-label="Ключевые преимущества">
+        <article class="hero-point">
+          <div class="hero-point__media">
+            <img src="assets/sticker-1-spheres.jpg" alt="Работает почти в любой сфере">
           </div>
+          <h3>Работает почти в&nbsp;любой сфере</h3>
+          <p>IT, маркетинг, дизайн, продажи, менеджмент, финансы и&nbsp;офис — система подстраивается под твой опыт и&nbsp;целевую должность.</p>
         </article>
 
-        <article class="benefit-card">
-          <img class="benefit-card__icon" src="assets/sticker-2-ai.jpg" alt="80% рутины делают ИИ-скиллы">
-          <div>
-            <h3>80% рутины забирают ИИ-скиллы</h3>
-            <p>Подключаешь наши скиллы к&nbsp;своему ИИ-агенту — и&nbsp;он собирает сильное резюме и&nbsp;письма за минуты.</p>
+        <article class="hero-point">
+          <div class="hero-point__media">
+            <img src="assets/sticker-2-ai.jpg" alt="80% рутины забирают ИИ-скиллы">
           </div>
+          <h3>80% рутины забирают ИИ-скиллы</h3>
+          <p>Подключаешь готовые скиллы к&nbsp;своему ИИ-агенту — и&nbsp;он за минуты собирает сильное резюме, письма и&nbsp;тренирует тебя перед собесом.</p>
         </article>
 
-        <article class="benefit-card">
-          <img class="benefit-card__icon" src="assets/sticker-3-hr.jpg" alt="Практика от HR">
-          <div>
-            <h3>От практикующего HR</h3>
-            <p>Знаем, как резюме режут ATS-фильтры — и показываем, как проходить их с первого раза.</p>
+        <article class="hero-point">
+          <div class="hero-point__media">
+            <img src="assets/sticker-3-hr.jpg" alt="От практикующего HR">
           </div>
+          <h3>Собрано практикующим HR</h3>
+          <p>Основано на реальной практике найма и&nbsp;стандартах Harvard Career Services — без «успешного успеха» и&nbsp;воды.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- RUNNING TICKER -->
+  <!-- RUNNING TICKER (NO PRICES) -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <span>⚡ БЕЗ ИГНОРА НА HH.RU</span>
-      <span>•</span>
-      <span>🦝 СИСТЕМА ОФФЕРОВ ЗА 4 ДНЯ</span>
-      <span>•</span>
-      <span>🤖 80% РУТИНЫ ЗАБИРАЕТ ИИ</span>
-      <span>•</span>
-      <span>🔥 РАБОЧАЯ ТЕТРАДЬ ОТ HR</span>
-      <span>•</span>
-      <span>💎 СТАРТ ОТ 2 990 ₽</span>
-      <span>•</span>
-      <span>⚡ БЕЗ ИГНОРА НА HH.RU</span>
-      <span>•</span>
-      <span>🦝 СИСТЕМА ОФФЕРОВ ЗА 4 ДНЯ</span>
-      <span>•</span>
-      <span>🤖 80% РУТИНЫ ЗАБИРАЕТ ИИ</span>
-      <span>•</span>
-      <span>🔥 РАБОЧАЯ ТЕТРАДЬ ОТ HR</span>
-      <span>•</span>
-      <span>💎 СТАРТ ОТ 2 990 ₽</span>
+      <span>БЕЗ 100 ОТКЛИКОВ В ПУСТОТУ</span><span class="ticker__dot">•</span>
+      <span>РАБОЧАЯ КНИГА «КОД КАРЬЕРЫ»</span><span class="ticker__dot">•</span>
+      <span>80% РУТИНЫ ЗАБИРАЮТ ИИ-СКИЛЛЫ</span><span class="ticker__dot">•</span>
+      <span>4 ДНЯ ДО ГОТОВОЙ СИСТЕМЫ НАЙМА</span><span class="ticker__dot">•</span>
+      <span>БЕЗ 100 ОТКЛИКОВ В ПУСТОТУ</span><span class="ticker__dot">•</span>
+      <span>РАБОЧАЯ КНИГА «КОД КАРЬЕРЫ»</span><span class="ticker__dot">•</span>
+      <span>80% РУТИНЫ ЗАБИРАЮТ ИИ-СКИЛЛЫ</span><span class="ticker__dot">•</span>
+      <span>4 ДНЯ ДО ГОТОВОЙ СИСТЕМЫ НАЙМА</span><span class="ticker__dot">•</span>
     </div>
   </div>
 
-  <!-- 2. FOR WHOM + LOW EXPERIENCE + DIFFERENCE -->
-  <section id="for-whom" class="section section--light">
+  <!-- 2. FIT / NOT FIT + LOW EXPERIENCE (SEPARATED AS REQUESTED) -->
+  <section class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">01 / Для кого это</p>
-          <h2 class="section-title">Кому зайдёт и чем это лучше обычных курсов</h2>
-        </div>
-        <p class="section-lead">Никаких 40 часов унылых лекций — только прикладная система выхода на собесы.</p>
-      </div>
+      <span class="section-band">Кому подойдёт практикум</span>
+      <h2 class="section-title">Честно: кому это даст результат, а кому нет</h2>
 
-      <div class="bento-fit">
+      <div class="grid-2" style="margin-top: 24px;">
         <article class="card">
-          <span class="card__tag">Твой вариант, если</span>
-          <h3>Надоело слать отклики в пустоту</h3>
+          <h3>Он подойдёт тебе, если:</h3>
           <ul class="check-list">
-            <li>Отправляешь десятки откликов на hh.ru, а в ответ тишина или автоотказы;</li>
-            <li>Хочешь вырасти в ЗП и уйти в сильную компанию, а не куда возьмут;</li>
-            <li>Готов выделить 4 вечера на конкретные шаги по рабочей тетради.</li>
+            <li>Ты отправляешь десятки откликов на hh.ru, а в ответ — тишина или автоотказы;</li>
+            <li>Хочешь вырасти в доходе и перейти в сильную компанию, а не соглашаться на «что подвернётся»;</li>
+            <li>Не понимаешь, как перевести обязанности в сильные достижения и уверенно отвечать на собесах;</li>
+            <li>Готов выделить 4 вечера и реально пройти упражнения, а не просто «посмотреть уроки фоном».</li>
           </ul>
         </article>
 
-        <article class="card card--dark">
-          <span class="card__tag">Мало опыта? Тоже зайдёт!</span>
-          <h3>Новичкам и тем, кто меняет сферу, система нужна вдвойне</h3>
-          <p>Сеньору с громкими брендами прощают кривое резюме. А новичка при тех же ошибках рекрутер закрывает на 5-й секунде.</p>
-          <p>Мы показываем, как упаковать реальные навыки и пет-проекты и выйти на ЛПР в обход толпы из 500 откликов.</p>
-        </article>
-
-        <article class="card card--tint">
-          <span class="card__tag">Отличие от курсов</span>
-          <h3>Не теория, а готовый инструмент</h3>
+        <article class="card card--soft">
+          <h3>Кому НЕ подойдёт:</h3>
           <ul class="check-list">
-            <li>Вместо 20 часов видео — чёткая тетрадь: открыл, заполнил, получил результат;</li>
-            <li>ИИ сам вытаскивает сильные формулировки из твоего опыта;</li>
-            <li>Альтернативные каналы поиска, где конкуренция в разы ниже hh.ru.</li>
+            <li>Ты ждёшь волшебную кнопку «оплатил — и завтра оффер без твоего участия»;</li>
+            <li>Не готов честно разобрать свой опыт и выписать реальные факты;</li>
+            <li>Хочешь 40 часов мотивационных лекций вместо прикладных действий;</li>
+            <li>Тебя полностью устраивает текущая работа и доход.</li>
           </ul>
         </article>
       </div>
 
-      <div class="honest-note">
-        <strong>Кому НЕ подойдёт:</strong> тем, кто ждёт волшебную кнопку «оплатил — и завтра оффер на 300к без твоего участия». Здесь нужно реально пройти 3 шага.
+      <div class="low-exp-box">
+        <h3>Для тех, у кого мало опыта работы, тоже подойдёт!</h3>
+        <p><strong>Система как раз нужнее всего новичкам и тем, кто меняет сферу.</strong> Сеньору с громкими брендами в резюме прощают кривую структуру и слабые ответы. А человека с небольшим опытом при тех же ошибках рекрутер закрывает на 5-й секунде.</p>
+        <p>Внутри «Кода карьеры» есть отдельный инструмент <span class="mark">«Карьерный мост» и разбор 5 проблемных ситуаций</span> — как честно упаковать учебные/пет-проекты, переносимые навыки и выйти на ЛПР в обход толпы из 500 откликов.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. WHAT'S INSIDE -->
-  <section id="inside" class="section">
+  <!-- 3. PROGRAM FORMAT (DIFFERENCES FROM OTHER COURSES) -->
+  <section class="section section--tint">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">02 / Что внутри</p>
-          <h2 class="section-title">3 шага к офферу + ИИ-усилитель и бонусы</h2>
-        </div>
-        <p class="section-lead">На каждый шаг уходит 60–90 минут. Проходишь в своём темпе и сразу получаешь готовые артефакты.</p>
-      </div>
+      <span class="section-band">Формат программы</span>
+      <h2 class="section-title">Почему это работает, когда обычные курсы не помогают</h2>
+      <p class="section-lead">Вместо бесконечной теории — концентрированная рабочая тетрадь «Код карьеры» на LMS-платформе: открыл шаг, заполнил по формуле, сразу получил готовый артефакт.</p>
 
-      <div class="steps-grid">
-        <article class="step-card">
-          <div class="step-card__meta">
-            <span class="step-card__day">Шаг 1 · День 1</span>
-            <span class="step-card__time">~ 60 мин</span>
-          </div>
-          <h3>Резюме, которое проходит ИИ и цепляет HR</h3>
-          <p>Распаковываем твой опыт в конкретные достижения, убираем «воду» и настраиваем структуру под ATS-фильтры.</p>
-          <div class="step-card__out">
-            <strong>На руках</strong>
-            Мастер-резюме + схема быстрой адаптации под любую вакансию за 5 минут.
-          </div>
+      <div class="grid-2">
+        <article class="card card--soft">
+          <h3>Как устроены обычные карьерные курсы</h3>
+          <ul class="check-list">
+            <li>20+ часов длинных видео, которые бросаешь на втором модуле;</li>
+            <li>Общие советы «пишите про достижения в цифрах» — без объяснения, что делать, если цифр нет;</li>
+            <li>Ставка только на hh.ru, где на одну вакансию прилетает по 500 откликов;</li>
+            <li>Всё приходится вымучивать руками с чистого листа.</li>
+          </ul>
         </article>
 
-        <article class="step-card">
-          <div class="step-card__meta">
-            <span class="step-card__day">Шаг 2 · День 2</span>
-            <span class="step-card__time">~ 60 мин</span>
-          </div>
-          <h3>Стратегия вакансий без «чёрной дыры» hh.ru</h3>
-          <p>Собираем карту площадок, настраиваем воронку откликов и подключаем живые сопроводительные письма.</p>
-          <div class="step-card__out">
-            <strong>На руках</strong>
-            План откликов на неделю, трекер и 4 конверсионных шаблона писем.
-          </div>
-        </article>
-
-        <article class="step-card">
-          <div class="step-card__meta">
-            <span class="step-card__day">Шаг 3 · День 3–4</span>
-            <span class="step-card__time">~ 90 мин</span>
-          </div>
-          <h3>Самопрезентация, нетворкинг и торг по ЗП</h3>
-          <p>Готовим 2-минутный спич для интервью и офлайн-мероприятий, разбираем каверзные вопросы и выход на оффер.</p>
-          <div class="step-card__out">
-            <strong>На руках</strong>
-            Отрепетированный питч, шпаргалка по сложным вопросам и стратегия переговоров.
-          </div>
-        </article>
-      </div>
-
-      <div class="bonuses-row">
-        <article class="bonus-dark-card">
-          <span class="card__tag">Ништяк #1 · Пак ИИ-скиллов</span>
-          <h3>Готовые ИИ-скиллы для твоего агента</h3>
-          <p>Не разрозненные промпты из сети, а структурированный пакет скиллов: подсоединяешь к своему ИИ-агенту — и он работает по HR-методологии 24/7.</p>
-          <div class="bonus-chips">
-            <span class="bonus-chip">Скилл адаптации резюме</span>
-            <span class="bonus-chip">Скилл писем без клише</span>
-            <span class="bonus-chip">Скилл-тренажёр собесов</span>
-          </div>
-        </article>
-
-        <article class="bonus-dark-card bonus-dark-card--soft">
-          <span class="card__tag">Ништяк #2 · Ускорители отклика</span>
-          <h3>Арсенал для пробития игнора</h3>
-          <p>Всё, что помогает сразу поднять конверсию из отклика в живое приглашение на интервью:</p>
-          <div class="bonus-chips">
-            <span class="bonus-chip">4 сопроводительных письма</span>
-            <span class="bonus-chip">Гайд по ИИ-скринингу</span>
-            <span class="bonus-chip">«Енот Pro» (40 вакансий/день)</span>
-          </div>
+        <article class="card card--accent-soft">
+          <h3>Наш формат «Код карьеры»</h3>
+          <ul class="check-list">
+            <li>Чёткие рабочие таблицы, чек-листы (аудит резюме на 25 критериев, 30 вопросов собеса, трекер);</li>
+            <li>Опора на реальные факты без выдумок — учим доказывать ценность даже без громких цифр;</li>
+            <li>5 каналов поиска + стратегия «заметного кандидата» в обход перегретых досок;</li>
+            <li>Личный кабинет в LMS с удобным доступом и пошаговым прогрессом.</li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. VIDEO STRIP -->
-  <section class="video-band">
+  <!-- 4. AI DOES 80% FOR YOU (SEPARATE BIG BLOCK) -->
+  <section class="section">
     <div class="container">
-      <div class="video-strip">
+      <span class="section-band section-band--dark">Экономим твои силы и вечера</span>
+
+      <div class="ai-block">
         <div>
-          <p class="section-kicker">03 / Без кота в мешке</p>
-          <h2 class="section-title">Покажем всю внутрянку до оплаты</h2>
-          <p class="section-lead" style="margin-top: 12px;">
-            В коротком 3-минутном видео открываем рабочую тетрадь и показываем, как подключаются наши ИИ-скиллы к твоему агенту и пересобирают резюме под реальную вакансию.
+          <h2 class="section-title">80% самой нудной работы сделают ИИ-скиллы</h2>
+          <p class="section-lead" style="margin-bottom: 16px;">
+            Будем честны: человек — создание ленивое. Большинство так и не обновляют резюме месяцами просто потому, что садиться и вымучивать формулировки вечером после работы — невыносимо скучно.
+          </p>
+          <p style="margin: 0; font-size: 1rem; line-height: 1.65; color: var(--muted);">
+            <span class="mark">Поэтому мы перевели HR-методологию в готовые ИИ-скиллы: ты просто подключаешь их к своему агенту</span> — и он сам находит слабые места в резюме, задаёт уточняющие вопросы, адаптирует акценты под вакансию и гоняет с тобой пробное интервью.
           </p>
         </div>
 
-        <button type="button" class="video-thumb" id="openVideoBtn" aria-label="Смотреть 3-минутный обзор">
-          <span class="video-thumb__btn">▶ Смотреть обзор · 3 мин</span>
-          <span class="video-thumb__hint">[ Место под видео-экскурсию по тетради и ИИ ]</span>
-        </button>
+        <div class="ai-compare">
+          <div class="ai-compare__box">
+            <strong>Вручную (как делают 90%):</strong>
+            3 вечера мучаешься над текстом резюме, 40 минут пишешь одно сопроводительное, выгораешь и забрасываешь поиск.
+          </div>
+          <div class="ai-compare__box ai-compare__box--win">
+            <strong>С нашими ИИ-скиллами:</strong>
+            За 15 минут получаешь аудит резюме глазами рекрутера, матрицу совпадения с вакансией, живое письмо и разбор ответов к собеседованию.
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. PRICING -->
-  <section id="tariffs" class="section section--light">
+  <!-- 5. HOW YOU GET TO THE RESULT (4 LARGE STAGE BLOCKS FROM WORKBOOK + MINI-BONUSES) -->
+  <section class="section section--tint">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">04 / Тарифы</p>
-          <h2 class="section-title">Выбирай свой формат</h2>
-        </div>
-      </div>
+      <span class="section-band section-band--dark">Как именно ты придёшь к результату</span>
+      <h2 class="section-title">4 шага от «отклики в пустоту» до уверенных офферов</h2>
+      <p class="section-lead">Каждый этап — отдельный практический блок по рабочей книге «Код карьеры» + свой мини-бонус, который ускоряет результат.</p>
 
-      <div class="pricing-grid">
-        <article class="price-card">
-          <div class="price-card__head">
-            <h3>Самостоятельный</h3>
-            <p class="price-card__fit"><strong>Подойдёт, если:</strong> хочешь сам пройти по чёткой HR-структуре за минимальный чек.</p>
+      <div class="stage-list">
+        <!-- STAGE 1 -->
+        <article class="stage-card">
+          <div class="stage-copy">
+            <span class="stage-day">Этап 1 · День 1</span>
+            <h3>Карьерный рентген и распаковка ценности</h3>
+            <p>Большинство начинает поиск с переписывания резюме — и совершает главную ошибку. Когда сам не понимаешь свою точку А, целевую роль и главные аргументы, резюме превращается в скучную биографию.</p>
+            <p>Проходим Колесо карьерного баланса, Пирамиду потребностей и авторский тест на 8 карьерных архетипов (32 вопроса), чтобы вытащить 3 твёрдых доказательства твоей ценности и собрать точную формулу позиционирования.</p>
+            <p><span class="mark">На выходе — полная ясность: на какую роль идёшь, за что тебе платят и в чём твоя суперсила.</span></p>
           </div>
 
+          <div class="stage-proof">
+            <div class="proof-bank">
+              <span>Начисление заработной платы</span>
+              <span class="proof-bank__sum">+210 000 ₽</span>
+            </div>
+            <div class="proof-msg">
+              «Окупил практикум буквально с первой ЗП 😅 Когда разложил свой опыт через рентген и архетипы, вообще по-другому увидел свою цену на рынке. Вышел на новое место за 3 недели!»
+            </div>
+            <span class="proof-tag">[ Макет пруфа — подставим реальный скрин после сбора кейсов ]</span>
+          </div>
+
+          <div class="stage-bonus">
+            <span class="stage-bonus__badge">🎁 Бонус этапа</span>
+            <strong>Шаблон «Карьерный паспорт 360° на 1 страницу»</strong>
+            <p>Вся твоя карьерная стратегия, формула позиционирования и 3 главных доказательства на одном листе — удобно держать открытым перед каждым созвоном.</p>
+          </div>
+        </article>
+
+        <!-- STAGE 2 -->
+        <article class="stage-card">
+          <div class="stage-copy">
+            <span class="stage-day">Этап 2 · День 2</span>
+            <h3>Резюме 2.0, которое цепляет HR за 15 секунд</h3>
+            <p>Рекрутер тратит на первый просмотр резюме 6–15 секунд. Если в верхнем экране список обязанностей вроде «вёл отчётность и отвечал за проекты» — резюме летит в архив.</p>
+            <p>Проводим аудит твоего резюме по <strong>25 критериям (шкала 50 баллов)</strong>, переводим обязанности в достижения через Конструктор по формуле «действие → масштаб → результат → эффект» и отрабатываем 15-минутный алгоритм адаптации под конкретную вакансию.</p>
+            <p><span class="mark">Вместо сухого перечня задач у тебя резюме, которое продаёт твою пользу с первых строк.</span></p>
+          </div>
+
+          <div class="stage-proof">
+            <div class="proof-bank">
+              <span>Начисление заработной платы</span>
+              <span class="proof-bank__sum">+185 000 ₽</span>
+            </div>
+            <div class="proof-msg">
+              «До этого два месяца тишины на hh. После аудита по 25 критериям переписала верхний блок и достижения — за первую неделю прилетело 6 приглашений на собесы!»
+            </div>
+            <span class="proof-tag">[ Макет пруфа — подставим реальный скрин ]</span>
+          </div>
+
+          <div class="stage-bonus">
+            <span class="stage-bonus__badge">🎁 Бонус этапа</span>
+            <strong>Шпаргалка «Детектор достижений + разбор 5 проблемных случаев»</strong>
+            <p>Как честно и сильно объяснить перерыв в работе, частую смену мест, отсутствие цифр, малый опыт или переход в новую сферу + чистые ATS-friendly шаблоны резюме.</p>
+          </div>
+        </article>
+
+        <!-- STAGE 3 -->
+        <article class="stage-card">
+          <div class="stage-copy">
+            <span class="stage-day">Этап 3 · День 3</span>
+            <h3>Стратегия точных откликов без «чёрной дыры» hh.ru</h3>
+            <p>Бездумная рассылка 100 откликов подряд убивает самооценку и ничего не даёт. Поиск работы — это управляемая воронка, где важно видеть, на каком именно шаге теряются приглашения.</p>
+            <p>Находим твою главную точку потери, собираем фильтр вакансий A/B/C, «Карту 15 целевых компаний» и задействуем 5 каналов поиска (не только работные сайты) по стратегии «заметного кандидата».</p>
+            <p><span class="mark">Откликаешься в 3 раза точнее — и получаешь живые ответы вместо автоотказов.</span></p>
+          </div>
+
+          <div class="stage-proof">
+            <div class="proof-bank">
+              <span>Начисление заработной платы</span>
+              <span class="proof-bank__sum">+240 000 ₽</span>
+            </div>
+            <div class="proof-msg">
+              «Написал напрямую нанимающему руководителю по вашей формуле из карты компаний — позвали на интервью в тот же вечер, вообще мимо очереди из 400 откликов на hh!»
+            </div>
+            <span class="proof-tag">[ Макет пруфа — подставим реальный скрин ]</span>
+          </div>
+
+          <div class="stage-bonus">
+            <span class="stage-bonus__badge">🎁 Бонус этапа</span>
+            <strong>Пак скриптов + «Трекер поиска на 14 дней»</strong>
+            <p>4 формулы сопроводительных писем, готовые тексты прямых обращений рекрутеру и руководителю, шаблон запроса обратной связи после отказа + готовая Google-таблица трекера.</p>
+          </div>
+        </article>
+
+        <!-- STAGE 4 -->
+        <article class="stage-card">
+          <div class="stage-copy">
+            <span class="stage-day">Этап 4 · День 4</span>
+            <h3>Тест-драйв собеседования и уверенный диалог</h3>
+            <p>Обиднее всего дойти до интервью — и слиться на вопросах «почему ушли?», «какая ваша слабая сторона?» или «какие зарплатные ожидания?» просто от волнения и отсутствия структуры.</p>
+            <p>Проходим <strong>6 раундов тренировки на 30 реальных вопросах HR</strong>, собираем убедительные ответы по формулам STAR и 60-секундной самопрезентации, оцениваем готовность по шкале на 90 баллов и осваиваем протокол «5 минут до встречи».</p>
+            <p><span class="mark">Заходишь на собеседование спокойно и уверенно — как равный партнёр, а не проситель.</span></p>
+          </div>
+
+          <div class="stage-proof">
+            <div class="proof-bank">
+              <span>Начисление заработной платы</span>
+              <span class="proof-bank__sum">+265 000 ₽</span>
+            </div>
+            <div class="proof-msg">
+              «Прогнала все 6 раундов перед финалом — на самом собесе задали ровно те же вопросы! Спокойно аргументировала вилку и впервые выбирала из двух офферов сразу.»
+            </div>
+            <span class="proof-tag">[ Макет пруфа — подставим реальный скрин ]</span>
+          </div>
+
+          <div class="stage-bonus">
+            <span class="stage-bonus__badge">🎁 Бонус этапа</span>
+            <strong>Карманная памятка перед Zoom «30 вопросов + 10 сильных вопросов работодателю»</strong>
+            <p>Компактный PDF на 2 страницы, который открываешь за 5 минут до созвона — снимает панику и помогает сразу проверить компанию на адекватность.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BIG BONUS #1 (FOR TARIFF 2 & 3) -->
+  <section class="section">
+    <div class="container">
+      <div class="big-bonus big-bonus--dark">
+        <span class="section-band section-band--mark">Второе, что ты получишь</span>
+        <span class="big-bonus__tariff-note">Входит со 2-го тарифа</span>
+        <h2>Пакет ИИ-скиллов для твоего агента + доступ в «Енот Pro»</h2>
+        <p class="section-lead">
+          Даже зная всю теорию, легко застрять на рутине. Поэтому мы упаковали 10 рабочих HR-промптов из «Кода карьеры» в готовые скиллы, которые подключаются к твоему ИИ-агенту за 3 минуты — и закрывают 80% ручной работы.
+        </p>
+
+        <div class="big-bonus__grid">
+          <div class="big-bonus__item">
+            <h4>01 · Диагностика и адаптация</h4>
+            <p>Скилл аудита резюме глазами рекрутера, перевод обязанностей в достижения и матрица «Вакансия ↔ Твой опыт».</p>
+          </div>
+          <div class="big-bonus__item">
+            <h4>02 · Живые письма и тренажёр</h4>
+            <p>Адресное сопроводительное без клише + интерактивное пробное интервью на 10 вопросов с оценкой каждого ответа.</p>
+          </div>
+          <div class="big-bonus__item">
+            <h4>03 · Поток вакансий «Енот Pro»</h4>
+            <p>40 отобранных вакансий каждый день из разных источников (не только hh.ru), чтобы сразу применять систему на свежих позициях.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BIG BONUS #2 (FOR PREMIUM TARIFF) -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="big-bonus">
+        <span class="section-band">Третье, что ты получишь</span>
+        <span class="big-bonus__tariff-note">Входит в Премиум-тариф</span>
+        <h2>Выбор работодателя, проверка оффера и первые 90 дней без стресса</h2>
+        <p class="section-lead">
+          Получить оффер — только половина дела. Обидно сменить шило на мыло, попасть в токсичную команду или завалить испытательный срок. В премиальном тарифе ты забираешь полный спецраздел «Код карьеры» про закрепление и рост на новом месте.
+        </p>
+
+        <div class="big-bonus__grid">
+          <div class="big-bonus__item">
+            <h4>01 · Компас выбора работодателя</h4>
+            <p>Матрица сравнения 2–3 офферов по 8 критериям и 3 обязательным условиям, чтобы не ошибиться с компанией.</p>
+          </div>
+          <div class="big-bonus__item">
+            <h4>02 · Адаптация 30 / 60 / 90</h4>
+            <p>Пошаговая карта первых 90 дней на новой работе: как спокойно пройти испытательный без переработок и хаоса.</p>
+          </div>
+          <div class="big-bonus__item">
+            <h4>03 · 3 встречи на рост и повышение</h4>
+            <p>Сценарий трёх обязательных встреч с руководителем, чтобы зафиксировать KPI и заложить базу под рост дохода.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PRICE ANCHOR (BEFORE TARIFFS, NO VIDEO BLOCK) -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="section-band section-band--dark">Сколько стоит участие?</span>
+
+      <div class="anchor-card">
+        <h2 class="section-title">Почему сегодня это стоит не 45 000 ₽</h2>
+        <p class="section-lead" style="margin-bottom: 16px;">
+          Если собирать всю эту систему индивидуально — нанимать практикующего HR на аудит резюме, стратегию поиска, репетиции собеседований и отдельно специалиста по ИИ для настройки скиллов — такой проект спокойно обходится в 35 000 – 50 000 ₽.
+        </p>
+
+        <div class="anchor-row">
+          <div class="anchor-pill">
+            <strong>35 000 – 50 000 ₽</strong>
+            <span>Личная работа с HR и специалистом по ИИ</span>
+          </div>
+          <div class="anchor-pill">
+            <strong>2–3 месяца простоя</strong>
+            <span>Потери при поиске работы методом тыка</span>
+          </div>
+          <div class="anchor-pill anchor-pill--highlight">
+            <strong>В 10 раз доступнее</strong>
+            <span>Готовая система в LMS + ИИ-скиллы</span>
+          </div>
+        </div>
+
+        <p style="margin: 0; font-size: 1.02rem; line-height: 1.65; color: var(--muted);">
+          <span class="mark">Мы решили не продавать это по конскому ценнику только для избранных.</span> Вся методология уже упакована в рабочую книгу «Код карьеры», личный кабинет LMS и ИИ-скиллы — поэтому зайти может каждый, а окупается участие с первых дней на новой работе.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TARIFFS (WITH INSTALLMENTS & LMS ACCESS DURATION) + SYMMETRIC GUIDE -->
+  <section id="tariffs" class="section">
+    <div class="container">
+      <span class="section-band">Тарифы</span>
+      <h2 class="section-title">Выбери свой формат участия</h2>
+
+      <div class="pricing-grid" style="margin-top: 26px;">
+        <!-- Tariff 1 -->
+        <article class="price-card">
+          <span class="price-card__access">Доступ в LMS: 30 дней</span>
+          <h3>Самостоятельный</h3>
           <div class="price-card__body">
             <ul class="check-list">
-              <li>Рабочая тетрадь от HR (все 3 шага)</li>
-              <li>Чек-лист идеального резюме</li>
-              <li>4 шаблона сопроводительных писем</li>
-              <li>Гайд по ИИ-скринингу</li>
+              <li>Рабочая книга «Код карьеры» (4 основных этапа)</li>
+              <li>Аудит резюме по 25 критериям и Конструктор достижений</li>
+              <li>30 вопросов собеседования (6 раундов)</li>
+              <li>Все 4 мини-бонуса к этапам (Паспорт 360°, Детектор, Скрипты, Памятка)</li>
             </ul>
-            <ul class="check-list check-list--muted" style="margin-top: 10px;">
+            <ul class="check-list check-list--muted" style="margin-top: 12px;">
               <li>Пакет ИИ-скиллов для твоего агента</li>
-              <li>Подписка на «Енот Pro»</li>
-              <li>Разбор резюме от HR</li>
+              <li>Доступ в «Енот Pro» (40 вакансий/день)</li>
+              <li>Спецблок «Выбор работодателя и первые 90 дней»</li>
+              <li>Личный разбор резюме от HR</li>
             </ul>
           </div>
 
           <div class="price-card__foot">
             <div class="price-amount">2 990 ₽</div>
-            <button type="button" class="btn btn--ghost-light btn--full" data-open-checkout="solo">Выбрать тариф</button>
-            <p class="price-note">Разовая оплата · доступ навсегда</p>
+            <p class="price-installment">В рассрочку — от 997 ₽ / мес</p>
+            <button type="button" class="btn btn--ghost btn--full" data-open-checkout="solo">Выбрать тариф</button>
           </div>
         </article>
 
+        <!-- Tariff 2 -->
         <article class="price-card price-card--hit">
-          <span class="price-badge">🔥 Хит выбора</span>
-          <div class="price-card__head">
-            <h3>С ИИ-скиллами</h3>
-            <p class="price-card__fit"><strong>Подойдёт, если:</strong> хочешь подключить готовые HR-скиллы к своему агенту + получить поток свежих вакансий.</p>
-          </div>
-
+          <span class="price-badge">Хит выбора</span>
+          <span class="price-card__access">Доступ в LMS: 90 дней</span>
+          <h3>С ИИ-скиллами</h3>
           <div class="price-card__body">
             <ul class="check-list">
               <li>Всё из тарифа «Самостоятельный»</li>
-              <li><strong>Пакет ИИ-скиллов для твоего агента (резюме, письма, собесы)</strong></li>
+              <li><strong>Пакет ИИ-скиллов для твоего агента (10 рабочих сценариев)</strong></li>
               <li><strong>1 месяц доступа в «Енот Pro» (40 вакансий/день)</strong></li>
+              <li>Пошаговая инструкция подключения скиллов без кода</li>
             </ul>
-            <ul class="check-list check-list--muted" style="margin-top: 10px;">
+            <ul class="check-list check-list--muted" style="margin-top: 12px;">
+              <li>Спецблок «Выбор работодателя и первые 90 дней»</li>
               <li>Личный разбор резюме от HR</li>
             </ul>
           </div>
 
           <div class="price-card__foot">
             <div class="price-amount">5 990 ₽</div>
+            <p class="price-installment">В рассрочку — от 1 997 ₽ / мес</p>
             <button type="button" class="btn btn--primary btn--full" data-open-checkout="ai">Выбрать тариф</button>
-            <p class="price-note">Оптимальный пакет для быстрого результата</p>
           </div>
         </article>
 
+        <!-- Tariff 3 -->
         <article class="price-card price-card--max">
           <div class="price-card__banner">
-            <span class="price-card__vip-tag">✨ Максимум · Личный разбор HR</span>
+            <span class="price-card__access">Доступ в LMS: 365 дней</span>
             <h3>Полный фарш</h3>
-            <p class="price-card__fit"><strong>Подойдёт, если:</strong> хочешь максимум результата, взгляд живого HR на твоё резюме и поддержку до оффера.</p>
           </div>
 
           <div class="price-card__content">
             <div class="price-card__body">
-              <div class="price-card__included-pill">
-                ✓ Всё из «Самостоятельного» + «С ИИ-скиллами»
-              </div>
-              <ul class="check-list check-list--vip">
-                <li><strong>Персональный разбор резюме и стратегии от практикующего HR</strong></li>
-                <li><strong>3 месяца доступа в «Енот Pro» (40 вакансий/день)</strong></li>
-                <li><strong>Закрытый чат соискателей и живые разборы кейсов</strong></li>
-                <li>Приоритетные ответы на вопросы по собесам и торгу по ЗП</li>
+              <ul class="check-list">
+                <li>Всё из тарифа «С ИИ-скиллами»</li>
+                <li><strong>Спецблок «Выбор работодателя, оффер и первые 90 дней»</strong></li>
+                <li><strong>Персональный разбор резюме и стратегии от HR</strong></li>
+                <li><strong>3 месяца доступа в «Енот Pro»</strong></li>
+                <li>Закрытый чат соискателей и разборы кейсов</li>
               </ul>
             </div>
 
-            <div class="price-card__foot" style="text-align: center;">
+            <div class="price-card__foot">
               <div class="price-amount">14 990 ₽</div>
-              <button type="button" class="btn btn--primary btn--full" data-open-checkout="max">Забрать максимум →</button>
-              <span class="price-card__spots">Ограниченное число мест на разборы</span>
+              <p class="price-installment">В рассрочку — от 2 498 ₽ / мес</p>
+              <button type="button" class="btn btn--primary btn--full" data-open-checkout="max">Забрать максимум</button>
             </div>
           </div>
+        </article>
+      </div>
+
+      <!-- 10. SYMMETRIC "HOW TO CHOOSE TARIFF" -->
+      <h3 class="guide-subhead">Как выбрать тариф?</h3>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Бери «Самостоятельный», если:</h3>
+          <ul class="check-list">
+            <li>У тебя железная дисциплина и ты готов всё делать руками за 30 дней;</li>
+            <li>Нужна только базовая рабочая книга и чек-листы без ИИ-автоматизации;</li>
+            <li>Хочешь минимальный вход, чтобы попробовать систему.</li>
+          </ul>
+        </article>
+
+        <article class="card card--accent-soft">
+          <h3>Бери «С ИИ-скиллами», если:</h3>
+          <ul class="check-list">
+            <li>Не хочешь тратить вечера на рутину — пусть 80% работы сделают ИИ-скиллы;</li>
+            <li>Нужен запас доступа на 3 месяца и свежий поток вакансий из «Енот Pro»;</li>
+            <li>Хочешь прогнать пробные собесы с ИИ-тренажёром до реальных звонков.</li>
+          </ul>
+        </article>
+
+        <article class="card card--dark">
+          <h3>Бери «Полный фарш», если:</h3>
+          <ul class="check-list check-list--dark">
+            <li>Важно, чтобы твоё резюме и стратегию лично разобрал практикующий HR;</li>
+            <li>Хочешь не просто получить оффер, а безопасно пройти первые 90 дней и расти в ЗП;</li>
+            <li>Нужен годовой доступ в LMS и максимальная поддержка до результата.</li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. REVIEWS -->
+  <!-- 11. 7-DAY GUARANTEE -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="guarantee-card">
+        <span class="section-band section-band--mark" style="margin-bottom: 4px;">Гарантия без подвохов</span>
+        <h3>7 дней на проверку — или вернём деньги</h3>
+        <p>Мы уверены в системе «Код карьеры». У тебя есть 7 полных дней после старта, чтобы зайти в кабинет LMS, посмотреть рабочую книгу и материалы. Если поймёшь, что формат тебе не подходит — просто напишешь в поддержку, и мы вернём оплату без лишних вопросов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 24-HOUR TIMER BONUS -->
   <section class="section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">05 / Отзывы</p>
-          <h2 class="section-title">Малая часть тех, кто уже внедрил систему</h2>
-        </div>
+      <div class="timer-bar">
+        <span>Ты получишь бонус бесплатно, если оплатишь в ближайшие 24 часа:</span>
+        <span class="timer-digits" id="countdownTimer">23:59:48</span>
       </div>
 
-      <div class="reviews-placeholder">
-        [ Макет для прототипа — сюда подставим реальные кейсы клиентов Кати с их ФИ, цифрами и никами в Telegram ]
+      <div class="timer-bonus-card">
+        <div>
+          <span class="section-band">Бонус за быстрое решение</span>
+          <h3 style="margin: 0 0 12px; font-size: 1.55rem; font-weight: 900;">Гайд «5 красных флагов в оффере и трудовом договоре»</h3>
+          <p style="margin: 0; font-size: 1rem; line-height: 1.62; color: var(--muted);">
+            На что смотреть при подписании трудового договора, какие формулировки по испытательному сроку, KPI и переработкам должны насторожить, и как не попасть в токсичную компанию.
+          </p>
+        </div>
+        <div>
+          <a href="#tariffs" class="btn btn--primary btn--full">Присоединиться</a>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 13. REVIEWS (OFFERS WITH SALARY) -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="section-band">Отзывы и офферы</span>
+      <h2 class="section-title">Малая часть тех, кто уже вышел на новую работу</h2>
+      <p class="section-lead">[ Макет блока — сюда поставим реальные фото, ники в Telegram и скрины офферов с цифрами ЗП от клиентов Кати ]</p>
 
       <div class="reviews-grid">
         <article class="review-card">
-          <div class="review-card__top">
-            <div class="review-card__who">
+          <div class="review-top">
+            <div class="review-who">
               <div class="review-avatar">АК</div>
               <div>
-                <div class="review-name">Алексей К., Product Manager</div>
-                <div class="review-tg">@alex_pm_example</div>
+                <strong>Алексей К. · Product Manager</strong><br>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">@alex_pm_example</span>
               </div>
             </div>
-            <span class="review-metric">Оффер +45% за 19 дней</span>
+            <span class="review-salary">Оффер 260 000 ₽ (+45%)</span>
           </div>
-          <p>«Два месяца слал отклики на hh — почти ноль ответов. Пересобрал резюме по тетради и прогнал через ИИ: за первую неделю 6 приглашений, вышел на оффер почти в полтора раза выше прошлой ЗП».</p>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.58; color: var(--muted);">«Пересобрал резюме по 25 критериям и прогнал 6 раундов подготовки. Вышел на оффер за 19 дней с ростом дохода почти в полтора раза».</p>
         </article>
 
         <article class="review-card">
-          <div class="review-card__top">
-            <div class="review-card__who">
-              <div class="review-avatar review-avatar--alt">МС</div>
+          <div class="review-top">
+            <div class="review-who">
+              <div class="review-avatar">МС</div>
               <div>
-                <div class="review-name">Мария С., Маркетолог</div>
-                <div class="review-tg">@masha_mkt_example</div>
+                <strong>Мария С. · Маркетолог</strong><br>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">@masha_mkt_example</span>
               </div>
             </div>
-            <span class="review-metric">7 собесов за 10 дней</span>
+            <span class="review-salary">Оффер 190 000 ₽ · 2 оффера</span>
           </div>
-          <p>«Сопроводительные письма и разбор самопрезентации просто спасли. Зашла на интервью по шпаргалке — впервые выбирала из двух офферов».</p>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.58; color: var(--muted);">«Впервые не соглашалась на первое попавшееся предложение, а спокойно сравнивала два оффера по Компасу работодателя».</p>
         </article>
 
         <article class="review-card">
-          <div class="review-card__top">
-            <div class="review-card__who">
-              <div class="review-avatar review-avatar--alt">ДВ</div>
+          <div class="review-top">
+            <div class="review-who">
+              <div class="review-avatar">ДВ</div>
               <div>
-                <div class="review-name">Дмитрий В., Junior Frontend</div>
-                <div class="review-tg">@dima_dev_example</div>
+                <strong>Дмитрий В. · Аналитик (смена сферы)</strong><br>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">@dima_an_example</span>
               </div>
             </div>
-            <span class="review-metric">Первый оффер без опыта</span>
+            <span class="review-salary">Первый оффер 145 000 ₽</span>
           </div>
-          <p>«Упаковали пет-проекты как коммерческие задачи и начали писать напрямую нанимающим — получил первый оффер на удалёнку через 3 недели».</p>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.58; color: var(--muted);">«Упаковали прошлый опыт через Карьерный мост и вышли на руководителя напрямую — получил удалённый оффер за 3 недели».</p>
         </article>
 
         <article class="review-card">
-          <div class="review-card__top">
-            <div class="review-card__who">
+          <div class="review-top">
+            <div class="review-who">
               <div class="review-avatar">ЕН</div>
               <div>
-                <div class="review-name">Елена Н., Руководитель отдела</div>
-                <div class="review-tg">@elena_n_example</div>
+                <strong>Елена Н. · Руководитель отдела</strong><br>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">@elena_n_example</span>
               </div>
             </div>
-            <span class="review-metric">Оффер 220 000 ₽</span>
+            <span class="review-salary">Оффер 310 000 ₽</span>
           </div>
-          <p>«Чёткая система без воды. Самое ценное — ИИ-скиллы в моём агенте реально экономят часы при подготовке к каждому конкретному работодателю».</p>
+          <p style="margin: 0; font-size: 0.95rem; line-height: 1.58; color: var(--muted);">«ИИ-скиллы реально экономят кучу часов, а 10 вопросов работодателю сразу помогли отсеять слабую компанию».</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 7. FINAL CHOICE + FAQ + CLOSURE -->
-  <section id="free-lesson" class="section section--light">
+  <!-- 14. PIE CHART (HIRING MARKET REALITY) -->
+  <section class="section">
     <div class="container">
-      <div class="section-head">
+      <span class="section-band section-band--dark">Что происходит на рынке найма прямо сейчас</span>
+      <h2 class="section-title">Почему старые способы поиска больше не работают</h2>
+
+      <div class="chart-box" style="margin-top: 24px;">
+        <div class="pie-wrap">
+          <div class="pie-chart" aria-label="Диаграмма рынка найма (макет)"></div>
+          <ul class="pie-legend">
+            <li><span class="pie-dot" style="background: var(--accent);"></span> 14% — ищут системно и забирают лучшие офферы</li>
+            <li><span class="pie-dot" style="background: var(--mark);"></span> 28% — пробуют менять резюме наугад</li>
+            <li><span class="pie-dot" style="background: #94a3b8;"></span> 30% — шлют 100+ откликов на hh.ru без системы</li>
+            <li><span class="pie-dot" style="background: #cbd5e1;"></span> 28% — терпят текущую работу из страха перемен</li>
+          </ul>
+        </div>
+
         <div>
-          <p class="section-kicker">06 / Выбор за тобой</p>
-          <h2 class="section-title">С чего начнёшь сегодня?</h2>
+          <p style="margin: 0 0 14px; font-size: 1rem; line-height: 1.65; color: var(--muted);">
+            <strong>[ Сюда подставим реальную статистику найма от Кати ]</strong> Ещё пару лет назад достаточно было просто выложить резюме на hh.ru и ждать звонков.
+          </p>
+          <p style="margin: 0 0 14px; font-size: 1rem; line-height: 1.65; color: var(--muted);">
+            Сегодня на одну хорошую вакансию прилетает по 300–600 откликов, компании всё активнее внедряют ИИ-скрининг, а в следующем году конкуренция за сильные позиции вырастет ещё сильнее.
+          </p>
+          <p style="margin: 0 0 22px; font-size: 1.02rem; line-height: 1.65;">
+            <span class="mark">Лишь у меньшинства кандидатов есть выстроенная система поиска и ИИ-инструменты — пока ты можешь занять это преимущество одним из первых.</span>
+          </p>
+          <a href="#tariffs" class="btn btn--primary">Попасть в первые ряды</a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="final-grid">
-        <article class="card card--dark">
-          <span class="card__tag">Вариант 01 · Быстрый результат</span>
-          <h3>Забирай систему сейчас и выходи на офферы</h3>
-          <p>Можно ещё полгода отправлять отклики в пустоту на hh.ru — а можно за 4 дня собрать рабочую систему с ИИ за цену одного ужина.</p>
-          <div style="margin-top: auto; padding-top: 18px;">
-            <button type="button" class="btn btn--primary-on-dark btn--lg btn--full" data-open-checkout="ai">
-              Купить доступ · от 2 990 ₽
-            </button>
-          </div>
+  <!-- 15. THREE CHOICES ("ВЫБИРАЙ") + DEBT PROOF -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="section-band">Выбирай</span>
+      <h2 class="section-title">У тебя сейчас три варианта</h2>
+
+      <div class="grid-3" style="margin-top: 24px;">
+        <article class="card">
+          <div class="choice-img-slot">[ Смешная картинка #1 — «Оставить всё как есть» ]</div>
+          <h3>Оставить всё как есть</h3>
+          <p>Продолжать отправлять отклики в пустоту, получать автоотказы и мириться с зарплатой, которой не хватает на нормальную жизнь.</p>
+          <p><span class="mark">Через полгода — ровно та же точка, только выгорания больше.</span></p>
         </article>
 
-        <article class="card card--tint">
-          <span class="card__tag">Вариант 02 · Бесплатный старт</span>
-          <h3>Пока сомневаешься? Забери бесплатный урок</h3>
-          <p>Получи бесплатный мини-урок + гайд «Как пройти ИИ-скрининг» в боте и доступ к бесплатному ТГ-каналу «Енот» (5 свежих вакансий каждый день).</p>
-          <div style="margin-top: auto; padding-top: 18px;">
-            <button type="button" class="btn btn--dark btn--lg btn--full" id="openFreeLessonBtn">
-              Забрать бесплатный урок →
-            </button>
-          </div>
+        <article class="card">
+          <div class="choice-img-slot">[ Смешная картинка #2 — «Попробовать самому» ]</div>
+          <h3>Попробовать самостоятельно</h3>
+          <p>Собирать противоречивые советы по всему YouTube, тратить месяцы на тесты и набивать шишки на реальных собеседованиях в компании мечты.</p>
+          <p><span class="mark">Слишком дорого по времени, нервам и упущенному доходу.</span></p>
+        </article>
+
+        <article class="card card--accent-soft">
+          <div class="choice-img-slot">[ Смешная картинка #3 — «Быстрый результат» ]</div>
+          <h3>Получить быстрый результат</h3>
+          <p>Забрать готовую HR-систему «Код карьеры», подключить ИИ-скиллы и за 4 дня пересобрать свой поиск так, чтобы компании сами боролись за тебя.</p>
+          <p><span class="mark">Годы опыта практикующего HR — в понятном маршруте за 4 дня.</span></p>
         </article>
       </div>
 
-      <!-- FAQ -->
-      <div id="faq" class="faq-wrap">
-        <h3 class="faq-wrap__title">Частые вопросы перед стартом</h3>
+      <!-- DEBT / FAST PAYBACK PROOF -->
+      <div class="debt-card">
+        <span class="section-band section-band--mark" style="margin-bottom: 0; align-self: flex-start;">Окупается с первой зарплаты</span>
+        <div class="debt-quote">
+          «Заходил на практикум вообще на последнем издыхании — финансовая подушка заканчивалась, кредитка горела, на hh одни отказы. Взял рассрочку, за 4 дня пересобрал резюме и пошёл по карте компаний. Через 2,5 недели получил оффер +60к к прошлой ЗП — закрыл всё с первой же выплаты».
+        </div>
+        <span class="proof-tag">[ Макет добивки — сюда вставим реальный скрин переписки ученика ]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. FINAL MEME BLOCK + FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="meme-final">
+        <span class="section-band section-band--dark" style="margin-bottom: 0;">Финальное решение</span>
+        <h2 class="section-title" style="margin-bottom: 0;">Выбирай: покой в богатстве или смерть в нищете</h2>
+        <div class="meme-slot">
+          <strong>[ Место под мем с двумя львами и входящим вызовом ]</strong>
+          <span>«Покой в богатстве» vs «Смерть в нищете»</span>
+        </div>
+        <a href="#tariffs" class="btn btn--primary" style="min-width: 280px;">Выбрать покой в богатстве</a>
+      </div>
+
+      <!-- FAQ (ALL COLLAPSED BY DEFAULT) -->
+      <div id="faq" style="margin-top: 52px;">
+        <h3 style="margin: 0 0 18px; font-size: 1.55rem; font-weight: 900;">Частые вопросы</h3>
         <div class="faq-list">
           <details class="faq-item">
             <summary>А если я раньше не подключал скиллы к ИИ-агенту?</summary>
             <div class="faq-item__body">
-              Никакого кода и сложных настроек. Внутри есть пошаговая 3-минутная инструкция со скриншотами — ты просто подсоединяешь готовые скиллы к своему агенту (ChatGPT, Claude и др.) и работаешь на обычном русском языке.
+              Никакого кода и сложных настроек. Внутри есть пошаговая инструкция со скриншотами — подключаешь скиллы за 3 минуты и общаешься с агентом на обычном русском языке.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Как и когда я получу доступ после оплаты?</summary>
+            <summary>Как и где проходит обучение?</summary>
             <div class="faq-item__body">
-              Сразу после оплаты — автоматически на почту и в Telegram придёт ссылка на рабочую тетрадь, бонусы и инструкции. Можно начинать в ту же минуту.
+              Все материалы размещены в удобном личном кабинете на LMS-платформе. Сразу после оплаты тебе приходит доступ на почту и в Telegram — можно начинать в тот же день.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Сколько времени нужно уделять?</summary>
+            <summary>Есть ли рассрочка?</summary>
             <div class="faq-item__body">
-              Вся система рассчитана на 4 спокойных вечера по 60–90 минут. Но доступ остаётся у тебя навсегда — можно пройти за одни выходные или в своём ритме.
+              Да, на каждом тарифе доступна рассрочка — можно зайти сейчас и комфортно оплачивать частями уже с новой зарплаты.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>Подойдёт для удалёнки или смены сферы?</summary>
             <div class="faq-item__body">
-              Да. В тетради и ИИ-скиллах есть отдельный блок, как переупаковать прошлый опыт под новую роль и где искать удалённые вакансии помимо перегретого hh.ru.
+              Да. В книге «Код карьеры» есть отдельный блок «Карьерный мост» и стратегия по 5 каналам поиска, включая удалённые вакансии и прямой выход на нанимающих.
             </div>
           </details>
-        </div>
-      </div>
-
-      <!-- FINAL CLOSURE BANNER -->
-      <div class="closure-banner">
-        <div>
-          <h3>Остались вопросы по тарифам или твоей ситуации?</h3>
-          <p>Напиши нам напрямую в Telegram — честно подскажем, подойдёт ли тебе система.</p>
-        </div>
-        <div class="closure-banner__actions">
-          <button type="button" class="btn btn--primary" data-open-checkout="ai">Забрать доступ</button>
-          <button type="button" class="btn btn--ghost-light" id="askSupportBtn">Написать в Telegram</button>
         </div>
       </div>
     </div>
@@ -537,30 +756,25 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <div class="brand">
-        <span class="brand__mark">ЕНОТ</span>
-        <span style="color: #ffffff;">Система офферов</span>
-      </div>
+      <div>© 2026 Проект «Енот» × «Фабрика HR» · Прототип воронки</div>
       <div class="site-footer__links">
         <a href="#top">Наверх</a>
-        <a href="#tariffs">Тарифы</a>
-        <a href="#" id="footerTgLink">Канал «Енот» в Telegram</a>
+        <a href="#" id="footerTgLink">Telegram-канал «Енот»</a>
         <a href="#" onclick="return false;">Оферта</a>
         <a href="#" onclick="return false;">Политика ПДн</a>
       </div>
-      <div class="site-footer__meta">© 2026 Проект «Енот»</div>
     </div>
   </footer>
 
-  <!-- MODAL: INSTANT CHECKOUT WITH TARIFF SWITCHER -->
+  <!-- CHECKOUT MODAL -->
   <div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
-      <p class="modal__kicker">Быстрое оформление доступа</p>
-      <h3 class="modal__title" id="modalTitle">Выбери тариф и забери доступ</h3>
+      <p style="margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--accent);">Оформление участия</p>
+      <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900;" id="modalTitle">Выбери тариф</h3>
 
-      <div class="modal-tabs" id="modalTabs" role="tablist">
+      <div class="modal-tabs" role="tablist">
         <button type="button" class="modal-tab" data-select-tariff="solo">
           <strong>Самостоятельный</strong>
           <span>2 990 ₽</span>
@@ -580,43 +794,27 @@
       <form class="modal__form" id="orderForm">
         <input class="modal__input" type="text" name="name" placeholder="Твоё имя" required>
         <input class="modal__input" type="text" name="telegram" placeholder="Ник в Telegram (@username)" required>
-        <input class="modal__input" type="email" name="email" placeholder="Email для чека и доступа" required>
-        <button type="submit" class="btn btn--primary btn--lg btn--full" id="modalSubmitBtn">
-          Оплатить 5 990 ₽
-        </button>
+        <input class="modal__input" type="email" name="email" placeholder="Email для доступа в LMS и чека" required>
+        <button type="submit" class="btn btn--primary btn--full" id="modalSubmitBtn">Перейти к оплате / рассрочке</button>
       </form>
 
       <div class="modal__status" id="orderStatus" hidden></div>
       <p class="modal__hint">
-        Прототип: сюда подключается платёжная форма (Т-Банк / Альфа-Банк / Продамус) и автовыдача материалов.
+        Прототип: сюда подключается платёжный шлюз с рассрочкой и автовыдача доступа в LMS.
       </p>
     </div>
   </div>
 
-  <!-- MODAL: VIDEO / FREE LESSON / SUPPORT -->
+  <!-- INFO MODAL -->
   <div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog">
       <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">×</button>
-      <p class="modal__kicker" id="infoModalEyebrow">Демо</p>
-      <h3 class="modal__title" id="infoModalTitle">Заголовок</h3>
-      <p id="infoModalText" style="line-height: 1.58; color: var(--muted-dark); margin: 0 0 18px;"></p>
+      <p style="margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--accent);" id="infoModalEyebrow">Инфо</p>
+      <h3 style="margin: 0 0 10px; font-size: 1.4rem; font-weight: 900;" id="infoModalTitle">Заголовок</h3>
+      <p id="infoModalText" style="line-height: 1.58; color: var(--muted); margin: 0 0 18px;"></p>
       <button type="button" class="btn btn--dark btn--full" data-close-modal>Понятно, закрыть</button>
     </div>
-  </div>
-
-  <!-- TEMPORARY PALETTE PREVIEW SWITCHER -->
-  <div class="theme-switcher" role="group" aria-label="Выбор палитры">
-    <span class="theme-switcher__label">Палитра:</span>
-    <button type="button" class="theme-btn is-active" data-set-theme="coral">
-      <span class="theme-dot" style="background:#ff4b3e;"></span> Коралл
-    </button>
-    <button type="button" class="theme-btn" data-set-theme="mint">
-      <span class="theme-dot" style="background:#10b981;"></span> Изумруд
-    </button>
-    <button type="button" class="theme-btn" data-set-theme="terracotta">
-      <span class="theme-dot" style="background:#dc4c1e;"></span> Терракота
-    </button>
   </div>
 
   <script src="app.js"></script>

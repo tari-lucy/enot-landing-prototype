@@ -1,30 +1,48 @@
-// Конфиг прототипа v2 — легко клонировать под разных авторов (партнёр / Катя)
+// Конфиг воронки — легко менять дату старта, ссылки и цены
 const LANDING_CONFIG = {
-  brandName: "Енот",
+  launchDateLabel: "Старт потока 20 декабря",
   telegramChannelUrl: "https://t.me/enot_vacancies_placeholder",
-  freeLessonBotUrl: "https://t.me/enot_bot_placeholder",
-  paymentProviderNote: "платёжный шлюз (Т-Банк / Альфа-Банк / Продамус)",
+  paymentProviderNote: "платёжный шлюз с рассрочкой",
   tariffs: {
     solo: {
       name: "Самостоятельный",
       price: "2 990 ₽",
-      summary: "Рабочая тетрадь от HR (3 шага) + чек-лист резюме + 4 сопроводительных письма + гайд по ИИ-скринингу."
+      summary: "Доступ в LMS на 30 дней · Рабочая книга «Код карьеры» (4 этапа) + все 4 мини-бонуса к этапам."
     },
     ai: {
       name: "С ИИ-скиллами",
       price: "5 990 ₽",
-      summary: "Всё из базового + пакет ИИ-скиллов для подключения к твоему агенту (резюме, письма, собесы) + 1 месяц «Енот Pro»."
+      summary: "Доступ в LMS на 90 дней · Всё из базового + пакет ИИ-скиллов для твоего агента + 1 мес. «Енот Pro»."
     },
     max: {
       name: "Полный фарш",
       price: "14 990 ₽",
-      summary: "Всё из «С ИИ-скиллами» + личный разбор резюме от HR + 3 месяца «Енот Pro» + закрытый чат."
+      summary: "Доступ в LMS на 365 дней · Всё из «С ИИ-скиллами» + спецблок «Выбор работодателя и первые 90 дней» + личный разбор от HR + 3 мес. «Енот Pro»."
     }
   }
 };
 
-let activeTariffKey = "ai";
+// Дата старта из конфига
+const launchDateEl = document.getElementById("launchDateText");
+if (launchDateEl) launchDateEl.textContent = LANDING_CONFIG.launchDateLabel;
 
+// Живой 24-часовой таймер для бонуса
+const timerEl = document.getElementById("countdownTimer");
+if (timerEl) {
+  let secondsLeft = 23 * 3600 + 59 * 60 + 48;
+  const tick = () => {
+    const h = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+    const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+    const s = String(secondsLeft % 60).padStart(2, "0");
+    timerEl.textContent = `${h}:${m}:${s}`;
+    if (secondsLeft > 0) secondsLeft -= 1;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+// Модалки и выбор тарифа
+let activeTariffKey = "ai";
 const orderModal = document.getElementById("orderModal");
 const modalSummary = document.getElementById("modalSummary");
 const modalSubmitBtn = document.getElementById("modalSubmitBtn");
@@ -39,13 +57,11 @@ const infoModalText = document.getElementById("infoModalText");
 function selectTariff(key) {
   const tariff = LANDING_CONFIG.tariffs[key] || LANDING_CONFIG.tariffs.ai;
   activeTariffKey = key;
-
   document.querySelectorAll("[data-select-tariff]").forEach((tab) => {
     tab.classList.toggle("is-active", tab.dataset.selectTariff === key);
   });
-
   modalSummary.textContent = tariff.summary;
-  modalSubmitBtn.textContent = `Оплатить ${tariff.price}`;
+  modalSubmitBtn.textContent = `Оплатить ${tariff.price} (или рассрочка)`;
 }
 
 function openModal(el) {
@@ -61,8 +77,7 @@ function closeAllModals() {
 
 document.querySelectorAll("[data-open-checkout]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const key = btn.dataset.openCheckout || "ai";
-    selectTariff(key);
+    selectTariff(btn.dataset.openCheckout || "ai");
     orderStatus.hidden = true;
     orderForm.hidden = false;
     orderForm.reset();
@@ -81,43 +96,16 @@ orderForm.addEventListener("submit", (e) => {
   const tariff = LANDING_CONFIG.tariffs[activeTariffKey];
   orderForm.hidden = true;
   orderStatus.hidden = false;
-  orderStatus.textContent = `Готово, ${name}! В боевой версии открывается ${LANDING_CONFIG.paymentProviderNote} на тариф «${tariff.name}» (${tariff.price}), а после оплаты сразу приходит доступ в Telegram.`;
-});
-
-document.getElementById("openVideoBtn").addEventListener("click", () => {
-  infoModalEyebrow.textContent = "Видео-обзор";
-  infoModalTitle.textContent = "Экскурсия по рабочей тетради и ИИ";
-  infoModalText.textContent =
-    "Сюда вставляется 2–3 минутный ролик (MP4 / Kinescope / Rutube), где вы показываете рабочую тетрадь и как подключаются ИИ-скиллы к агенту.";
-  openModal(infoModal);
-});
-
-document.getElementById("openFreeLessonBtn").addEventListener("click", () => {
-  infoModalEyebrow.textContent = "Бесплатный урок";
-  infoModalTitle.textContent = "Переход в Telegram-бот «Енот»";
-  infoModalText.textContent =
-    `В боевой версии эта кнопка сразу ведёт в бота (${LANDING_CONFIG.freeLessonBotUrl}) за бесплатным уроком, гайдом по ИИ-скринингу и доступом в бесплатный канал «Енот».`;
-  openModal(infoModal);
+  orderStatus.textContent = `Готово, ${name}! В боевой версии открывается ${LANDING_CONFIG.paymentProviderNote} на тариф «${tariff.name}» (${tariff.price}), а после оплаты приходит доступ в LMS.`;
 });
 
 document.getElementById("footerTgLink").addEventListener("click", (e) => {
   e.preventDefault();
   infoModalEyebrow.textContent = "Telegram-канал";
   infoModalTitle.textContent = "Бесплатный канал «Енот»";
-  infoModalText.textContent = `Сюда подставим боевую ссылку на бесплатный канал (${LANDING_CONFIG.telegramChannelUrl}).`;
+  infoModalText.textContent = `Сюда подставим боевую ссылку на канал (${LANDING_CONFIG.telegramChannelUrl}).`;
   openModal(infoModal);
 });
-
-const askSupportBtn = document.getElementById("askSupportBtn");
-if (askSupportBtn) {
-  askSupportBtn.addEventListener("click", () => {
-    infoModalEyebrow.textContent = "Поддержка в Telegram";
-    infoModalTitle.textContent = "Напиши нам напрямую";
-    infoModalText.textContent =
-      "Сюда подставим ссылку на личку или аккаунт поддержки в Telegram, чтобы человек мог задать вопрос по тарифам или своей ситуации.";
-    openModal(infoModal);
-  });
-}
 
 document.querySelectorAll("[data-close-modal]").forEach((el) => {
   el.addEventListener("click", closeAllModals);
@@ -127,14 +115,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAllModals();
 });
 
-// Временный переключатель 3 палитр для живой оценки
+// Переключатель дизайнов: Иван (Шалфей) и Катя (Слива)
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
   });
   try {
-    localStorage.setItem("enot_preview_theme", theme);
+    localStorage.setItem("enot_dual_theme", theme);
   } catch (_) {}
 }
 
@@ -143,8 +131,8 @@ document.querySelectorAll("[data-set-theme]").forEach((btn) => {
 });
 
 try {
-  const savedTheme = localStorage.getItem("enot_preview_theme");
-  if (savedTheme && ["coral", "mint", "terracotta"].includes(savedTheme)) {
-    applyTheme(savedTheme);
+  const saved = localStorage.getItem("enot_dual_theme");
+  if (saved && ["ivan", "katya"].includes(saved)) {
+    applyTheme(saved);
   }
 } catch (_) {}
