@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ru" data-theme="ivan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="yandex" content="noindex, nofollow">
+  <title>Аудитор резюме 2.0 (50 баллов) — Код карьеры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Onest:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="ivan"] {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-soft: #f0ede4;
+      --dark: #1e2421;
+      --ink: #1e2421;
+      --muted: #4b5450;
+      --accent: #2d6a4f;
+      --accent-hover: #245740;
+      --accent-ink: #ffffff;
+      --accent-soft: #e8f3ed;
+      --mark: #f5d042;
+      --mark-soft: #fdf6d6;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #be123c;
+      --bad-soft: #ffe4e6;
+    }
+
+    [data-theme="katya"] {
+      --bg: #faf9fc;
+      --surface: #ffffff;
+      --surface-soft: #f2eef7;
+      --dark: #1f1929;
+      --ink: #1f1929;
+      --muted: #524b60;
+      --accent: #55357a;
+      --accent-hover: #442963;
+      --accent-ink: #ffffff;
+      --accent-soft: #f0e8fa;
+      --mark: #f5d042;
+      --mark-soft: #fdf6d6;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #be123c;
+      --bad-soft: #ffe4e6;
+    }
+
+    :root {
+      --border: 2px solid var(--ink);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+      --font-sans: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: min(calc(100% - 32px), 1080px);
+      margin: 0 auto;
+      padding: 24px 0 60px;
+    }
+
+    /* Header */
+    .app-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .app-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .theme-pills {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .theme-pill.is-active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 110ms ease, background-color 140ms ease;
+    }
+
+    .tab-btn:hover { transform: translate(1px, 1px); }
+
+    .tab-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .tab-panel[hidden] { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 110ms ease, box-shadow 110ms ease;
+    }
+
+    .btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn--primary { background: var(--accent); color: var(--accent-ink); }
+    .btn--mark { background: var(--mark); color: var(--ink); }
+    .btn--ghost { background: var(--surface); color: var(--ink); }
+
+    /* Layout: Audit */
+    .audit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .block-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .block-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(30, 36, 33, 0.2);
+    }
+
+    .block-card__head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .block-score {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--ink);
+    }
+
+    .criterion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(30, 36, 33, 0.09);
+    }
+
+    .criterion:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .criterion__text {
+      font-size: 0.93rem;
+      line-height: 1.42;
+    }
+
+    .criterion__num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .score-group {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .score-btn {
+      min-width: 34px;
+      height: 30px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .score-btn.is-0 { background: var(--bad-soft); color: var(--bad); }
+    .score-btn.is-1 { background: var(--mark); color: var(--ink); }
+    .score-btn.is-2 { background: var(--accent); color: var(--accent-ink); }
+
+    /* Sticky Summary Sidebar */
+    .summary-card {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .score-big {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .score-big span { font-size: 1.15rem; color: var(--muted); }
+
+    .progress-bar {
+      height: 14px;
+      background: var(--surface-soft);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar__fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 220ms ease;
+    }
+
+    .verdict-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--ink);
+      background: var(--mark-soft);
+      font-size: 0.88rem;
+      line-height: 1.48;
+    }
+
+    .verdict-box strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+
+    .mini-bars { display: grid; gap: 8px; }
+
+    .mini-bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 10px;
+      font-size: 0.8rem;
+    }
+
+    .mini-bar-track {
+      grid-column: 1 / -1;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 200ms ease;
+    }
+
+    .weak-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .weak-list li {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--mark);
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    .summary-actions { display: grid; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      background: var(--dark);
+      color: var(--mark);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+    }
+    .toast[hidden] { display: none; }
+
+    /* Tab 2: Achievement Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.86rem; font-weight: 800; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      background: var(--surface);
+    }
+
+    .verb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .verb-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .verb-chip:hover { background: var(--mark); }
+
+    .preview-box {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 1rem;
+      line-height: 1.55;
+      font-weight: 700;
+      min-height: 82px;
+      margin-bottom: 14px;
+    }
+
+    .saved-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .saved-item button {
+      border: none;
+      background: transparent;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--bad);
+    }
+
+    /* Tab 3: 5 Difficult Cases */
+    .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .case-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .case-btn.is-active { background: var(--mark); }
+
+    .hr-note {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .audit-layout, .builder-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .criterion { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-head">
+      <div>
+        <div class="app-kicker">Интерактивный инструмент · Раздел 02 «Код карьеры»</div>
+        <h1 class="app-title">Аудитор резюме 2.0 и Конструктор достижений</h1>
+      </div>
+
+      <div class="theme-pills" role="group" aria-label="Тема">
+        <button type="button" class="theme-pill is-active" data-set-theme="ivan">
+          <span class="dot" style="background:#2d6a4f;"></span> Иван (Шалфей)
+        </button>
+        <button type="button" class="theme-pill" data-set-theme="katya">
+          <span class="dot" style="background:#55357a;"></span> Катя (Слива)
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn is-active" data-tab="audit">1. Аудит по 25 критериям (50 баллов)</button>
+      <button type="button" class="tab-btn" data-tab="builder">2. Конструктор достижений</button>
+      <button type="button" class="tab-btn" data-tab="cases">3. 5 сложных случаев + Карьерный мост</button>
+    </nav>
+
+    <!-- TAB 1: AUDIT -->
+    <section class="tab-panel" id="panel-audit">
+      <div class="audit-layout">
+        <div id="criteriaContainer"></div>
+
+        <aside class="summary-card">
+          <div class="score-hero">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 800;">Твой результат</div>
+              <div class="score-big" id="totalScore">0<span> / 50</span></div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);" id="answeredCount">0 из 25</div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-bar__fill" id="progressFill"></div>
+          </div>
+
+          <div class="verdict-box" id="verdictBox">
+            <strong>Начни отмечать критерии слева</strong>
+            Оцени каждый пункт честно: <b>0</b> — нет, <b>1</b> — частично, <b>2</b> — да, подтверждено фактом.
+          </div>
+
+          <div class="mini-bars" id="miniBars"></div>
+
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">ТОП-3 слабых места для правки:</div>
+            <ul class="weak-list" id="weakList">
+              <li>Отметь критерии, чтобы увидеть приоритетные правки.</li>
+            </ul>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn--primary" id="copyForAiBtn">Скопировать отчёт для ИИ-скилла</button>
+            <button type="button" class="btn btn--ghost" id="resetAuditBtn">Сбросить оценки</button>
+          </div>
+          <p style="margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--muted);">
+            Авторский учебный чек-лист «Код карьеры» (Екатерина Акатьева · Фабрика HR). Баллы помогают найти слабые места, но не гарантируют приглашение — решение зависит также от рынка и требований вакансии.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACHIEVEMENT BUILDER -->
+    <section class="tab-panel" id="panel-builder" hidden>
+      <div class="builder-grid">
+        <div class="block-card">
+          <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Формула сильного пункта</h2>
+          <p style="margin: 0 0 16px; font-size: 0.9rem; color: var(--muted);">
+            <b>Действие → Масштаб → Результат → Эффект для бизнеса.</b> Используй только реальные, проверяемые факты.
+          </p>
+
+          <div class="verb-chips" id="verbChips">
+            <button type="button" class="verb-chip">Внедрил(а)</button>
+            <button type="button" class="verb-chip">Автоматизировал(а)</button>
+            <button type="button" class="verb-chip">Сократил(а)</button>
+            <button type="button" class="verb-chip">Увеличил(а)</button>
+            <button type="button" class="verb-chip">Выстроил(а)</button>
+            <button type="button" class="verb-chip">Координировал(а)</button>
+          </div>
+
+          <div class="field">
+            <label for="fAction">1. Что я изменил(а) / организовал(а)? (начни с глагола)</label>
+            <input id="fAction" type="text" placeholder="Например: Автоматизировал еженедельные отчёты">
+          </div>
+
+          <div class="field">
+            <label for="fScale">2. В каком объёме / масштабе? (команда, бюджет, проекты, подразделения)</label>
+            <input id="fScale" type="text" placeholder="Например: по 7 подразделениям">
+          </div>
+
+          <div class="field">
+            <label for="fResult">3. Что конкретно улучшилось? (цифра, срок или проверяемый факт)</label>
+            <input id="fResult" type="text" placeholder="Например: сократив подготовку с 6 до 2 часов">
+          </div>
+
+          <div class="field">
+            <label for="fEffect">4. Почему это было важно для бизнеса? (опционально)</label>
+            <input id="fEffect" type="text" placeholder="Например: и ускорив принятие управленческих решений">
+          </div>
+
+          <div class="hr-note">
+            <b>Если точных цифр нет (Детектор достижений):</b> укажи объём процессов, число участников, сложность задачи, соблюдённые сроки или внедрённую практику. Не «дорисовывай» проценты.
+          </div>
+        </div>
+
+        <div class="block-card">
+          <h2 style="margin: 0 0 12px; font-size: 1.2rem;">Готовая формулировка для резюме</h2>
+          <div class="preview-box" id="achievementPreview">
+            Заполни поля слева — здесь соберётся сильный пункт для твоего резюме.
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+            <button type="button" class="btn btn--primary" id="saveAchievementBtn">+ Добавить в мой список</button>
+            <button type="button" class="btn btn--mark" id="copyCurrentBtn">Скопировать пункт</button>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <strong style="font-size: 0.92rem;">Мои собранные достижения (<span id="savedCount">0</span>)</strong>
+            <button type="button" class="btn btn--ghost" style="padding: 6px 12px; font-size: 0.8rem;" id="copyAllAchievementsBtn">Скопировать все</button>
+          </div>
+          <div id="savedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 5 DIFFICULT CASES + CAREER BRIDGE -->
+    <section class="tab-panel" id="panel-cases" hidden>
+      <div class="block-card">
+        <h2 style="margin: 0 0 12px; font-size: 1.2rem;">Разбор 5 проблемных ситуаций (Взгляд HR)</h2>
+        <div class="case-tabs" id="caseTabs"></div>
+        <div id="caseContent" style="font-size: 0.96rem; line-height: 1.62;"></div>
+      </div>
+
+      <div class="block-card">
+        <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Генератор «Карьерного моста»</h2>
+        <p style="margin: 0 0 16px; font-size: 0.9rem; color: var(--muted);">
+          Объясни смену сферы или переход на новую роль в двух честных и сильных предложениях (стр. 17 тетради «Код карьеры»).
+        </p>
+
+        <div class="builder-grid">
+          <div>
+            <div class="field">
+              <label for="bPrev">Мой предыдущий опыт в…</label>
+              <input id="bPrev" type="text" placeholder="Например: координации клиентских проектов">
+            </div>
+            <div class="field">
+              <label for="bSkills">…дал мне переносимые навыки:</label>
+              <input id="bSkills" type="text" placeholder="Например: управление сроками, переговоры и работу с KPI">
+            </div>
+            <div class="field">
+              <label for="bTarget">Сейчас я нацелен(а) на роль:</label>
+              <input id="bTarget" type="text" placeholder="Например: Product Manager">
+            </div>
+            <div class="field">
+              <label for="bProof">И уже применял(а) эти навыки в (факт/кейс):</label>
+              <input id="bProof" type="text" placeholder="Например: запуске нового онбординга, который сократил отток на 15%">
+            </div>
+          </div>
+
+          <div>
+            <div class="preview-box" id="bridgePreview">
+              Заполни 4 поля слева — соберётся готовая фраза для резюме и сопроводительного письма.
+            </div>
+            <button type="button" class="btn btn--primary" id="copyBridgeBtn">Скопировать Карьерный мост</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden>Скопировано!</div>
+
+  <script>
+    const BLOCKS = [
+      {
+        id: "A",
+        title: "Блок А. Цель и релевантность",
+        items: [
+          "Заголовок отражает реальную целевую должность.",
+          "Из резюме понятно, в каком направлении я ищу работу.",
+          "Первый экран показывает релевантный опыт.",
+          "Ключевые требования 3 целевых вакансий отражены в содержании.",
+          "Нет противоречий между заявленной ролью и описанным опытом."
+        ]
+      },
+      {
+        id: "B",
+        title: "Блок Б. Опыт и достижения",
+        items: [
+          "Для каждой важной роли понятен масштаб задач.",
+          "Есть результаты, а не только перечень обязанностей.",
+          "Указан мой личный вклад в командные достижения.",
+          "Где возможно, есть подтверждаемые цифры или факты.",
+          "Последний релевантный опыт раскрыт лучше старого."
+        ]
+      },
+      {
+        id: "C",
+        title: "Блок В. Ясность и структура",
+        items: [
+          "Даты, должности и компании изложены последовательно.",
+          "Нет длинных нечитабельных абзацев.",
+          "Убраны повторы и непонятные сокращения.",
+          "Документ легко читается и на телефоне, и на компьютере.",
+          "Нет ошибок, неоднозначных фраз и случайных деталей."
+        ]
+      },
+      {
+        id: "D",
+        title: "Блок Г. Навыки и доказательства",
+        items: [
+          "Указаны конкретные профессиональные инструменты и методы.",
+          "Навыки соответствуют требованиям целевой роли.",
+          "Каждый ключевой навык могу подтвердить примером на собесе.",
+          "Нет перечня «модных слов» без реального опыта.",
+          "Есть релевантное образование / обучение, если важно для роли."
+        ]
+      },
+      {
+        id: "E",
+        title: "Блок Д. Достоверность и готовность",
+        items: [
+          "Все цифры, даты и формулировки достоверны.",
+          "В резюме нет чужих результатов, выданных за мои.",
+          "Нет избыточных персональных данных.",
+          "Резюме можно быстро адаптировать под новую вакансию.",
+          "Я могу уверенно рассказать о любом пункте на интервью."
+        ]
+      }
+    ];
+
+    const CASES = [
+      {
+        id: "frequent",
+        label: "Частая смена работы",
+        text: "Не прячьте даты и не склеивайте компании. Покажите общую карьерную логику, реальные результаты и понятные причины переходов. Если работа была проектной — честно обозначьте проектный характер занятости.",
+        tip: "Рабочая фраза: «Это были проектные роли с чётким сроком запуска. На каждом месте довёл(а) задачу до результата: [факт]. Сейчас ищу долгосрочную позицию, где смогу развивать продукт вдолгую»."
+      },
+      {
+        id: "gap",
+        label: "Перерыв в занятости",
+        text: "Не выдумывайте фиктивное трудоустройство. При уместности кратко укажите, чем занимались в этот период: обучение, пет-проекты, уход за близкими, восстановление. Подробные личные обстоятельства раскрывать необязательно.",
+        tip: "Рабочая фраза: «В период [месяцы] делал(а) паузу на личные задачи и параллельно прошёл(ла) обучение по [тема]. Сейчас полностью готов(а) к полной загрузке»."
+      },
+      {
+        id: "switch",
+        label: "Переход в новую сферу",
+        text: "Сместите акцент на переносимые компетенции: управление, аналитика, коммуникации, автоматизация, процессное мышление. Добавьте реальные учебные проекты, стажировки или портфолио, подтверждающие новую специализацию.",
+        tip: "Используй генератор «Карьерного моста» ниже — он соберёт честную связку за 1 минуту."
+      },
+      {
+        id: "junior",
+        label: "Мало опыта",
+        text: "Используйте учебные, волонтёрские и практические проекты с чётким описанием своей личной роли и результата. Важно: не называйте учебный кейс коммерческим опытом — честность на собесе ценится выше.",
+        tip: "Подсвети 2–3 реальные задачи, которые ты решил(а) руками, и покажи, какие инструменты уже умеешь применять самостоятельно."
+      },
+      {
+        id: "lead",
+        label: "Руководитель / высокая должность",
+        text: "Не ограничивайтесь фразой «общее руководство». Нанимающему нужны масштаб управления, бюджет, размер команды, зона принятия решений, стратегия, экономика и измеримый эффект для бизнеса.",
+        tip: "Укажи численность штата/подрядчиков, P&L или бюджет и 2–3 системных изменения, которые заработали благодаря тебе."
+      }
+    ];
+
+    // State
+    let scores = {};
+    let savedAchievements = [];
+    try {
+      scores = JSON.parse(localStorage.getItem("enot_audit_scores") || "{}");
+      savedAchievements = JSON.parse(localStorage.getItem("enot_saved_ach") || "[]");
+    } catch (_) {}
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard?.writeText(text).then(() => showToast(label || "Скопировано!")).catch(() => {
+        showToast("Скопируй текст вручную");
+      });
+    }
+
+    // Theme switcher
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.dataset.setTheme;
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    // Main tabs
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
+      });
+    });
+
+    // Render Audit Criteria
+    const criteriaContainer = document.getElementById("criteriaContainer");
+    let globalIdx = 1;
+    const flatCriteria = [];
+
+    BLOCKS.forEach((block) => {
+      const card = document.createElement("div");
+      card.className = "block-card";
+      card.innerHTML = `
+        <div class="block-card__head">
+          <h2>${block.title}</h2>
+          <span class="block-score" id="score-${block.id}">0 / 10</span>
+        </div>
+      `;
+
+      block.items.forEach((text) => {
+        const num = globalIdx++;
+        flatCriteria.push({ num, blockId: block.id, blockTitle: block.title, text });
+        const row = document.createElement("div");
+        row.className = "criterion";
+        row.innerHTML = `
+          <div class="criterion__text"><span class="criterion__num">#${num}</span>${text}</div>
+          <div class="score-group" data-criterion="${num}">
+            <button type="button" class="score-btn" data-val="0" title="0 — нет">0</button>
+            <button type="button" class="score-btn" data-val="1" title="1 — частично">1</button>
+            <button type="button" class="score-btn" data-val="2" title="2 — да, есть факт">2</button>
+          </div>
+        `;
+        card.appendChild(row);
+      });
+
+      criteriaContainer.appendChild(card);
+    });
+
+    function updateAuditUI() {
+      let total = 0;
+      let answered = 0;
+      const blockTotals = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+      flatCriteria.forEach((c) => {
+        const val = scores[c.num];
+        const group = document.querySelector(`[data-criterion="${c.num}"]`);
+        group.querySelectorAll(".score-btn").forEach((btn) => {
+          btn.classList.remove("is-0", "is-1", "is-2");
+          if (val !== undefined && Number(btn.dataset.val) === val) {
+            btn.classList.add(`is-${val}`);
+          }
+        });
+        if (val !== undefined) {
+          total += val;
+          answered += 1;
+          blockTotals[c.blockId] += val;
+        }
+      });
+
+      BLOCKS.forEach((b) => {
+        document.getElementById(`score-${b.id}`).textContent = `${blockTotals[b.id]} / 10`;
+      });
+
+      document.getElementById("totalScore").innerHTML = `${total}<span> / 50</span>`;
+      document.getElementById("answeredCount").textContent = `${answered} из 25`;
+      document.getElementById("progressFill").style.width = `${(total / 50) * 100}%`;
+
+      const verdictBox = document.getElementById("verdictBox");
+      if (answered === 0) {
+        verdictBox.innerHTML = "<strong>Начни отмечать критерии слева</strong>Оцени каждый пункт честно: <b>0</b> — нет, <b>1</b> — частично, <b>2</b> — да, подтверждено фактом.";
+      } else if (total <= 24) {
+        verdictBox.innerHTML = "<strong>0–24 балла · Нужна содержательная переработка</strong>Начни с карьерной цели, верхнего экрана и перевода обязанностей в конкретные факты (вкладка 2).";
+      } else if (total <= 39) {
+        verdictBox.innerHTML = "<strong>25–39 баллов · Хорошая основа есть</strong>Усиль доказательства, убери общие фразы и сфокусируй резюме под 3 целевые вакансии.";
+      } else {
+        verdictBox.innerHTML = "<strong>40–50 баллов · Сильная база!</strong>Теперь проверяй релевантность под каждую конкретную вакансию и переходи к стратегии откликов.";
+      }
+
+      // Mini bars
+      document.getElementById("miniBars").innerHTML = BLOCKS.map((b) => `
+        <div class="mini-bar-row">
+          <span>${b.title.replace(/^Блок [А-Д]\.\s/, "")}</span>
+          <strong style="font-family: var(--font-mono);">${blockTotals[b.id]}/10</strong>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${blockTotals[b.id] * 10}%"></div></div>
+        </div>
+      `).join("");
+
+      // Top 3 weakest
+      const weak = flatCriteria
+        .filter((c) => scores[c.num] !== undefined && scores[c.num] < 2)
+        .sort((a, b) => scores[a.num] - scores[b.num])
+        .slice(0, 3);
+
+      const weakList = document.getElementById("weakList");
+      if (weak.length === 0) {
+        weakList.innerHTML = answered === 25
+          ? "<li>Все 25 критериев закрыты на максимум — отличная работа!</li>"
+          : "<li>Отметь критерии со значением 0 или 1, чтобы увидеть приоритетные правки.</li>";
+      } else {
+        weakList.innerHTML = weak.map((c) =>
+          `<li><b>#${c.num} (${scores[c.num]}/2):</b> ${c.text}</li>`
+        ).join("");
+      }
+
+      try { localStorage.setItem("enot_audit_scores", JSON.stringify(scores)); } catch (_) {}
+    }
+
+    criteriaContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".score-btn");
+      if (!btn) return;
+      const num = Number(btn.parentElement.dataset.criterion);
+      scores[num] = Number(btn.dataset.val);
+      updateAuditUI();
+    });
+
+    document.getElementById("resetAuditBtn").addEventListener("click", () => {
+      scores = {};
+      updateAuditUI();
+      showToast("Оценки сброшены");
+    });
+
+    document.getElementById("copyForAiBtn").addEventListener("click", () => {
+      const total = Object.values(scores).reduce((a, b) => a + b, 0);
+      const weak = flatCriteria
+        .filter((c) => scores[c.num] !== undefined && scores[c.num] < 2)
+        .sort((a, b) => scores[a.num] - scores[b.num])
+        .slice(0, 5)
+        .map((c) => `- [#${c.num}, оценка ${scores[c.num]}/2] ${c.text}`)
+        .join("\n");
+
+      const report = `Мой самоаудит резюме по «Коду карьеры»: ${total} / 50 баллов.\n\nСлабые места, которые нужно усилить:\n${weak || "- Пока не отмечены"}\n\nПомоги мне докрутить эти пункты с помощью скилла resume-auditor.`;
+      copyText(report, "Отчёт скопирован — вставляй в ИИ-скилл!");
+    });
+
+    updateAuditUI();
+
+    // TAB 2: Achievement Builder
+    const fAction = document.getElementById("fAction");
+    const fScale = document.getElementById("fScale");
+    const fResult = document.getElementById("fResult");
+    const fEffect = document.getElementById("fEffect");
+    const achPreview = document.getElementById("achievementPreview");
+
+    function buildAchievementText() {
+      const parts = [fAction.value.trim(), fScale.value.trim(), fResult.value.trim(), fEffect.value.trim()].filter(Boolean);
+      if (!parts.length) return "";
+      let sentence = parts.join(", ");
+      if (!/[.!?]$/.test(sentence)) sentence += ".";
+      return sentence;
+    }
+
+    function updatePreview() {
+      const txt = buildAchievementText();
+      achPreview.textContent = txt || "Заполни поля слева — здесь соберётся сильный пункт для твоего резюме.";
+    }
+
+    [fAction, fScale, fResult, fEffect].forEach((el) => el.addEventListener("input", updatePreview));
+
+    document.getElementById("verbChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".verb-chip");
+      if (!chip) return;
+      fAction.value = chip.textContent + " ";
+      fAction.focus();
+      updatePreview();
+    });
+
+    function renderSavedAchievements() {
+      document.getElementById("savedCount").textContent = savedAchievements.length;
+      const list = document.getElementById("savedList");
+      if (!savedAchievements.length) {
+        list.innerHTML = `<p style="font-size:0.86rem; color:var(--muted); margin:0;">Пока пусто. Собери 3 сильных достижения и добавь их сюда.</p>`;
+        return;
+      }
+      list.innerHTML = savedAchievements.map((txt, idx) => `
+        <div class="saved-item">
+          <span>• ${txt}</span>
+          <button type="button" data-del="${idx}" title="Удалить">×</button>
+        </div>
+      `).join("");
+      try { localStorage.setItem("enot_saved_ach", JSON.stringify(savedAchievements)); } catch (_) {}
+    }
+
+    document.getElementById("saveAchievementBtn").addEventListener("click", () => {
+      const txt = buildAchievementText();
+      if (!txt) return showToast("Сначала заполни хотя бы 1–2 поля");
+      savedAchievements.push(txt);
+      renderSavedAchievements();
+      fAction.value = fScale.value = fResult.value = fEffect.value = "";
+      updatePreview();
+      showToast("Добавлено в список!");
+    });
+
+    document.getElementById("copyCurrentBtn").addEventListener("click", () => {
+      const txt = buildAchievementText();
+      if (!txt) return showToast("Сначала заполни поля");
+      copyText(txt, "Пункт скопирован!");
+    });
+
+    document.getElementById("copyAllAchievementsBtn").addEventListener("click", () => {
+      if (!savedAchievements.length) return showToast("Список пока пуст");
+      copyText(savedAchievements.map((t) => `• ${t}`).join("\n"), "Все достижения скопированы!");
+    });
+
+    document.getElementById("savedList").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-del]");
+      if (!del) return;
+      savedAchievements.splice(Number(del.dataset.del), 1);
+      renderSavedAchievements();
+    });
+
+    renderSavedAchievements();
+
+    // TAB 3: 5 Difficult Cases + Career Bridge
+    const caseTabs = document.getElementById("caseTabs");
+    const caseContent = document.getElementById("caseContent");
+
+    function renderCase(id) {
+      const c = CASES.find((x) => x.id === id) || CASES[0];
+      caseTabs.querySelectorAll(".case-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.case === c.id));
+      caseContent.innerHTML = `
+        <p style="margin:0 0 12px;">${c.text}</p>
+        <div class="hr-note"><b>Подсказка HR:</b> ${c.tip}</div>
+      `;
+    }
+
+    caseTabs.innerHTML = CASES.map((c) => `<button type="button" class="case-btn" data-case="${c.id}">${c.label}</button>`).join("");
+    caseTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".case-btn");
+      if (btn) renderCase(btn.dataset.case);
+    });
+    renderCase(CASES[0].id);
+
+    const bPrev = document.getElementById("bPrev");
+    const bSkills = document.getElementById("bSkills");
+    const bTarget = document.getElementById("bTarget");
+    const bProof = document.getElementById("bProof");
+    const bridgePreview = document.getElementById("bridgePreview");
+
+    function updateBridge() {
+      const p = bPrev.value.trim() || "[предыдущий опыт]";
+      const s = bSkills.value.trim() || "[переносимые навыки]";
+      const t = bTarget.value.trim() || "[целевая роль]";
+      const pr = bProof.value.trim() || "[реальный кейс/факт]";
+      bridgePreview.textContent = `Мой предыдущий опыт в ${p} дал мне навыки ${s}. Сейчас я нацелен(а) на ${t} и уже применял(а) эти навыки в ${pr}.`;
+    }
+
+    [bPrev, bSkills, bTarget, bProof].forEach((el) => el.addEventListener("input", updateBridge));
+    updateBridge();
+
+    document.getElementById("copyBridgeBtn").addEventListener("click", () => {
+      copyText(bridgePreview.textContent, "Карьерный мост скопирован!");
+    });
+  </script>
+</body>
+</html>
