@@ -106,7 +106,7 @@ document.getElementById("footerTgLink").addEventListener("click", (e) => {
   infoModalEyebrow.textContent = "Telegram-канал";
   if (isKatyaPage) {
     infoModalTitle.textContent = "Telegram-канал «ПАПОРОТНИК»";
-    infoModalText.textContent = "Канал Екатерины Акатьевой о карьере и работе: https://t.me/Akateva_HR";
+    infoModalText.textContent = "Сюда подставим боевую ссылку на Telegram-канал Екатерины.";
   } else {
     infoModalTitle.textContent = "Бесплатный канал «Енот»";
     infoModalText.textContent = `Сюда подставим боевую ссылку на канал (${LANDING_CONFIG.telegramChannelUrl}).`;
