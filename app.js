@@ -99,11 +99,18 @@ orderForm.addEventListener("submit", (e) => {
   orderStatus.textContent = `Готово, ${name}! В боевой версии открывается ${LANDING_CONFIG.paymentProviderNote} на тариф «${tariff.name}» (${tariff.price}), а после оплаты приходит доступ в личный кабинет.`;
 });
 
+const isKatyaPage = document.documentElement.dataset.theme === "katya";
+
 document.getElementById("footerTgLink").addEventListener("click", (e) => {
   e.preventDefault();
   infoModalEyebrow.textContent = "Telegram-канал";
-  infoModalTitle.textContent = "Бесплатный канал «Енот»";
-  infoModalText.textContent = `Сюда подставим боевую ссылку на канал (${LANDING_CONFIG.telegramChannelUrl}).`;
+  if (isKatyaPage) {
+    infoModalTitle.textContent = "Telegram-канал «ПАПОРОТНИК»";
+    infoModalText.textContent = "Канал Екатерины Акатьевой о карьере и работе: https://t.me/Akateva_HR";
+  } else {
+    infoModalTitle.textContent = "Бесплатный канал «Енот»";
+    infoModalText.textContent = `Сюда подставим боевую ссылку на канал (${LANDING_CONFIG.telegramChannelUrl}).`;
+  }
   openModal(infoModal);
 });
 
@@ -114,25 +121,3 @@ document.querySelectorAll("[data-close-modal]").forEach((el) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAllModals();
 });
-
-// Переключатель дизайнов: Иван (Шалфей) и Катя (Слива)
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
-  });
-  try {
-    localStorage.setItem("enot_dual_theme", theme);
-  } catch (_) {}
-}
-
-document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-  btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
-});
-
-try {
-  const saved = localStorage.getItem("enot_dual_theme");
-  if (saved && ["ivan", "katya"].includes(saved)) {
-    applyTheme(saved);
-  }
-} catch (_) {}
