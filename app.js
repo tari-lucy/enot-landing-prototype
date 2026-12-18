@@ -7,17 +7,17 @@ const LANDING_CONFIG = {
     solo: {
       name: "Самостоятельный",
       price: "2 990 ₽",
-      summary: "Доступ в LMS на 30 дней · Рабочая тетрадь «Код карьеры» (4 этапа) + 4 интерактивных мини-инструмента к этапам."
+      summary: "Доступ к платформе на 30 дней · Рабочая тетрадь «Код карьеры» (4 этапа) + 4 бонусных онлайн-инструмента к этапам."
     },
     ai: {
       name: "С ИИ-скиллами",
       price: "5 990 ₽",
-      summary: "Доступ в LMS на 90 дней · Всё из базового + пакет ИИ-скиллов для твоего агента + 1 мес. «Енот Pro»."
+      summary: "Доступ к платформе на 90 дней · Всё из базового + пакет ИИ-скиллов для твоего агента + 1 мес. «Енот Pro»."
     },
     max: {
       name: "Полный фарш",
       price: "14 990 ₽",
-      summary: "Доступ в LMS на 365 дней · Всё из «С ИИ-скиллами» + чат поддержки с HR-профи + личный разбор от HR + интерактивный «Компас работодателя» и трекер первых 90 дней + 3 мес. «Енот Pro»."
+      summary: "Доступ к платформе на 365 дней · Всё из «С ИИ-скиллами» + чат поддержки с HR-профи + личный разбор от HR + блок «Первые 90 дней» + канал «Папоротник» + 3 мес. «Енот Pro»."
     }
   }
 };
@@ -96,7 +96,7 @@ orderForm.addEventListener("submit", (e) => {
   const tariff = LANDING_CONFIG.tariffs[activeTariffKey];
   orderForm.hidden = true;
   orderStatus.hidden = false;
-  orderStatus.textContent = `Готово, ${name}! В боевой версии открывается ${LANDING_CONFIG.paymentProviderNote} на тариф «${tariff.name}» (${tariff.price}), а после оплаты приходит доступ в LMS.`;
+  orderStatus.textContent = `Готово, ${name}! В боевой версии открывается ${LANDING_CONFIG.paymentProviderNote} на тариф «${tariff.name}» (${tariff.price}), а после оплаты приходит доступ в личный кабинет.`;
 });
 
 document.getElementById("footerTgLink").addEventListener("click", (e) => {
