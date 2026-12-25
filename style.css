@@ -753,6 +753,137 @@ img {
   flex-basis: 100%;
 }
 
+/* Format block: icon left, text right */
+.format-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-top: 22px;
+}
+
+.format-icon-slot {
+  min-height: 260px;
+  padding: 24px;
+  background: var(--surface);
+  border: 2px dashed rgba(30, 36, 33, 0.35);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.format-icon-slot__label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.format-icon-slot p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 24ch;
+}
+
+.format-copy {
+  padding: 28px 30px;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 14px;
+}
+
+.format-copy p {
+  margin: 0;
+  font-size: 1.01rem;
+  line-height: 1.64;
+  color: var(--muted);
+}
+
+.format-copy__bridge {
+  padding-top: 8px;
+  font-weight: 800;
+  color: var(--ink) !important;
+  font-size: 1.06rem !important;
+}
+
+/* Strike-through in playful headlines */
+.strike {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--accent);
+  opacity: 0.58;
+  margin-right: 4px;
+}
+
+/* Rich expanded bonus block below stage copy */
+.stage-bonus--rich {
+  display: grid;
+  gap: 14px;
+  padding: 24px 26px;
+}
+
+.stage-bonus__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.stage-bonus__intro {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stage-bonus__list {
+  display: grid;
+  gap: 12px;
+}
+
+.stage-bonus__item {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.stage-bonus__item strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.stage-bonus__item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .format-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .format-icon-slot {
+    min-height: 160px;
+  }
+}
+
 /* ===== BIG BONUS SECTIONS (FOR HIGHER TARIFFS) ===== */
 .big-bonus {
   padding: 34px;
